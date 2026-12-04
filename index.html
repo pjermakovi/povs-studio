@@ -44,24 +44,57 @@ footer{padding-block:40px;color:var(--mut);font-size:.9rem;border-top:1px solid 
 .contact .btn{background:var(--bg);color:var(--fg)}
 .contact .btn.alt{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 35%,transparent)}
 .contact p{opacity:.8}
+
+.bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(60% 50% at 0% 20%,color-mix(in srgb,var(--acc) 12%,transparent),transparent 70%),radial-gradient(50% 45% at 100% 75%,color-mix(in srgb,var(--acc) 10%,transparent),transparent 70%)}
+.bgfx i{position:absolute;width:var(--s);height:var(--s);color:var(--acc);opacity:.09;animation:drift var(--d) ease-in-out infinite alternate}
+.bgfx svg{width:100%;height:100%;display:block}
+@keyframes drift{from{transform:translateY(0) rotate(var(--r))}to{transform:translateY(-38px) rotate(calc(var(--r) + 18deg))}}
+@media (prefers-reduced-motion:reduce){.bgfx i{animation:none}}
+body{background:var(--bg)}
+.w{position:relative}
+.hero{max-width:none;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:center;gap:40px}
+.hero .txt{display:grid;gap:22px}
+.ph{position:relative;justify-self:end;width:100%;max-width:340px}
+.ph img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:24px;border:1px solid var(--line);box-shadow:0 20px 50px -20px color-mix(in srgb,var(--acc) 45%,transparent)}
+.chip{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:.85rem;display:grid;gap:2px;box-shadow:0 10px 30px -12px rgba(0,0,0,.35)}
+.chip b{font-family:Fraunces,serif;font-size:1.05rem}
+.chip.a{left:-28px;bottom:36px}.chip.b{right:-18px;top:28px}
+.stats{display:flex;gap:28px;flex-wrap:wrap;color:var(--mut);font-size:.92rem}
+.stats b{display:block;font-family:Fraunces,serif;font-size:1.5rem;color:var(--fg)}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;color:var(--ok);font-weight:600}
+.live:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.about2{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:36px;align-items:start}
+.about2 img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;border:1px solid var(--line)}
+.about2 .t{display:grid;gap:14px;max-width:62ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:6px}
+.facts div{background:var(--acc2);border-radius:14px;padding:12px 14px;font-size:.92rem}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.ph{justify-self:center;max-width:230px}.chip.a{left:-8px}.chip.b{right:-8px}.about2{grid-template-columns:1fr}.about2 img{max-width:280px}}
 </style>
 
-</head><body><div class="w">
+</head><body><div class="bgfx" aria-hidden="true"><i style="left:4.9%;top:15.9%;--s:29px;--d:10s;--r:22deg"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 2l6 24 24 6-24 6-6 24-6-24-24-6 24-6z"/></svg></i><i style="left:92.9%;top:35.6%;--s:29px;--d:17s;--r:-17deg"><svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="14" cy="26" rx="6" ry="8"/><ellipse cx="26" cy="16" rx="6" ry="8"/><ellipse cx="40" cy="16" rx="6" ry="8"/><ellipse cx="52" cy="26" rx="6" ry="8"/></svg></i><i style="left:1.4%;top:41.9%;--s:30px;--d:12s;--r:-25deg"><svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="14" cy="26" rx="6" ry="8"/><ellipse cx="26" cy="16" rx="6" ry="8"/><ellipse cx="40" cy="16" rx="6" ry="8"/><ellipse cx="52" cy="26" rx="6" ry="8"/></svg></i><i style="left:93.1%;top:7.4%;--s:33px;--d:12s;--r:10deg"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 2l6 24 24 6-24 6-6 24-6-24-24-6 24-6z"/></svg></i><i style="left:8.5%;top:89.2%;--s:51px;--d:9s;--r:-16deg"><svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="14" cy="26" rx="6" ry="8"/><ellipse cx="26" cy="16" rx="6" ry="8"/><ellipse cx="40" cy="16" rx="6" ry="8"/><ellipse cx="52" cy="26" rx="6" ry="8"/></svg></i><i style="left:87.5%;top:81.0%;--s:44px;--d:15s;--r:-21deg"><svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="14" cy="26" rx="6" ry="8"/><ellipse cx="26" cy="16" rx="6" ry="8"/><ellipse cx="40" cy="16" rx="6" ry="8"/><ellipse cx="52" cy="26" rx="6" ry="8"/></svg></i><i style="left:7.5%;top:54.5%;--s:37px;--d:10s;--r:7deg"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 2l6 24 24 6-24 6-6 24-6-24-24-6 24-6z"/></svg></i><i style="left:93.3%;top:19.3%;--s:32px;--d:17s;--r:15deg"><svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="14" cy="26" rx="6" ry="8"/><ellipse cx="26" cy="16" rx="6" ry="8"/><ellipse cx="40" cy="16" rx="6" ry="8"/><ellipse cx="52" cy="26" rx="6" ry="8"/></svg></i><i style="left:1.8%;top:7.5%;--s:39px;--d:16s;--r:13deg"><svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="14" cy="26" rx="6" ry="8"/><ellipse cx="26" cy="16" rx="6" ry="8"/><ellipse cx="40" cy="16" rx="6" ry="8"/><ellipse cx="52" cy="26" rx="6" ry="8"/></svg></i><i style="left:92.8%;top:73.5%;--s:55px;--d:16s;--r:-7deg"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 2l6 24 24 6-24 6-6 24-6-24-24-6 24-6z"/></svg></i><i style="left:4.6%;top:75.1%;--s:41px;--d:10s;--r:6deg"><svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="14" cy="26" rx="6" ry="8"/><ellipse cx="26" cy="16" rx="6" ry="8"/><ellipse cx="40" cy="16" rx="6" ry="8"/><ellipse cx="52" cy="26" rx="6" ry="8"/></svg></i><i style="left:90.3%;top:47.6%;--s:47px;--d:16s;--r:-12deg"><svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="14" cy="26" rx="6" ry="8"/><ellipse cx="26" cy="16" rx="6" ry="8"/><ellipse cx="40" cy="16" rx="6" ry="8"/><ellipse cx="52" cy="26" rx="6" ry="8"/></svg></i><i style="left:8.3%;top:8.7%;--s:58px;--d:15s;--r:-20deg"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 2l6 24 24 6-24 6-6 24-6-24-24-6 24-6z"/></svg></i><i style="left:95.3%;top:16.0%;--s:57px;--d:15s;--r:-28deg"><svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="14" cy="26" rx="6" ry="8"/><ellipse cx="26" cy="16" rx="6" ry="8"/><ellipse cx="40" cy="16" rx="6" ry="8"/><ellipse cx="52" cy="26" rx="6" ry="8"/></svg></i><i style="left:12.5%;top:9.1%;--s:46px;--d:14s;--r:14deg"><svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="14" cy="26" rx="6" ry="8"/><ellipse cx="26" cy="16" rx="6" ry="8"/><ellipse cx="40" cy="16" rx="6" ry="8"/><ellipse cx="52" cy="26" rx="6" ry="8"/></svg></i><i style="left:90.9%;top:47.7%;--s:55px;--d:10s;--r:23deg"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 2l6 24 24 6-24 6-6 24-6-24-24-6 24-6z"/></svg></i><i style="left:2.1%;top:26.8%;--s:30px;--d:9s;--r:16deg"><svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="14" cy="26" rx="6" ry="8"/><ellipse cx="26" cy="16" rx="6" ry="8"/><ellipse cx="40" cy="16" rx="6" ry="8"/><ellipse cx="52" cy="26" rx="6" ry="8"/></svg></i><i style="left:94.7%;top:61.5%;--s:54px;--d:13s;--r:15deg"><svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="14" cy="26" rx="6" ry="8"/><ellipse cx="26" cy="16" rx="6" ry="8"/><ellipse cx="40" cy="16" rx="6" ry="8"/><ellipse cx="52" cy="26" rx="6" ry="8"/></svg></i></div><div class="w">
 <nav><a class="logo" href="#">Pov's Studio</a><a class="btn alt" href="#contact">Get a free preview</a></nav>
 
 <header class="hero">
-  <span class="lab">Websites for dog groomers</span>
+  <div class="txt">
+  <span class="lab">Websites & booking for dog groomers</span>
   <h1>Fewer calls mid-groom. More bookings while you sleep.</h1>
   <p class="lead">I build simple, beautiful websites with online booking for dog grooming salons in Ireland, the UK and Lithuania. You see a free preview first and only pay once you're happy with it.</p>
   <div class="row"><a class="btn" href="#contact">Get my free preview</a><a class="btn alt" href="#work">See my work</a></div>
+  <div class="stats"><span><b>4</b>grooming sites live</span><span><b>2</b>countries</span><span><b>€0</b>upfront</span></div>
+  </div>
+  <div class="ph"><img src="me-hero.webp" alt="Povilas, founder of Pov's Studio" width="512" height="640">
+    <div class="chip b"><b>Povilas</b><span class="mut">builds every site himself</span></div>
+    <div class="chip a"><span class="live">Usually replies within a few hours</span></div>
+  </div>
 </header>
 
 <section id="work">
-  <div style="display:grid;gap:8px"><span class="lab">Work</span><h2>Recent grooming sites</h2></div>
+  <div style="display:grid;gap:8px"><span class="lab">Work</span><h2>Recent grooming sites</h2><p class="mut">Every site below is live. Click through, book a test slot, check it on your phone.</p></div>
   <div class="grid">
-    <article class="card"><img src="fetch.webp" alt="Fetching Dog Grooming website with booking form" loading="lazy"><div class="b"><span class="tag">Wexford, Ireland</span><h3>Fetching Dog Grooming</h3><p class="mut">Online booking by service and dog size, spa add-ons with live prices, and a price list the owner can update herself.</p><a class="l" href="https://www.fetchingdoggrooming.com" target="_blank" rel="noopener">View site →</a></div></article>
+    <article class="card"><img src="fetch.webp" alt="Fetching Dog Grooming website with booking form" loading="lazy"><div class="b"><span class="tag">Wexford, Ireland · <span class="live">Live</span></span><h3>Fetching Dog Grooming</h3><p class="mut">Online booking by service and dog size, spa add-ons with live prices, and a price list the owner can update herself.</p><a class="l" href="https://www.fetchingdoggrooming.com" target="_blank" rel="noopener">View site →</a></div></article>
     <article class="card"><img src="purpi.webp" alt="PURPI grooming salon website with booking" loading="lazy"><div class="b"><span class="tag">Vilnius, Lithuania</span><h3>PURPI</h3><p class="mut">Two groomers, one calendar. Clients pick the breed, the groomer and a time, and the slot is confirmed straight away.</p><a class="l" href="https://purpigrooming.com" target="_blank" rel="noopener">View site →</a></div></article>
     <article class="card"><img src="pvu.webp" alt="Per Visą Uodegą grooming studio website" loading="lazy"><div class="b"><span class="tag">Vilnius, Lithuania</span><h3>Per Visą Uodegą</h3><p class="mut">A warm, friendly studio site with services, a full price list, FAQ and a "book a time" button on every page.</p><a class="l" href="https://pervisauodega.lt" target="_blank" rel="noopener">View site →</a></div></article>
+    <article class="card"><img src="tt.webp" alt="Trys Taškiukai grooming salon website" loading="lazy"><div class="b"><span class="tag">Avižieniai, Vilnius · salon since 2018</span><h3>Trys Taškiukai</h3><p class="mut">Dog and cat grooming salon with SPA treatments. Services, price list, gallery, reviews and a booking button, linked to their Instagram, Facebook and TikTok.</p><a class="l" href="https://trystaskiukai.lt" target="_blank" rel="noopener">View site →</a></div></article>
   </div>
 </section>
 
@@ -118,14 +151,18 @@ footer{padding-block:40px;color:var(--mut);font-size:.9rem;border-top:1px solid 
   </div>
 </section>
 
-<section>
-  <div class="about" style="grid-template-columns:auto minmax(0,1fr);align-items:center;gap:24px;max-width:760px">
-    <img src="me.webp" alt="Povilas" style="width:140px;height:140px;border-radius:50%;object-fit:cover">
-    <div style="display:grid;gap:12px">
-    <span class="lab">About</span>
-    <h2>Hi, I'm Povilas</h2>
-    <p class="mut">I'm a student from Vilnius, Lithuania, and I only build websites for groomers, so I know what your clients ask before they book. You deal with me directly, no agency, no call centre. I usually reply within a few hours.</p>
-  </div></div>
+<section id="about">
+  <div class="about2">
+    <img src="me-hero.webp" alt="Povilas" loading="lazy">
+    <div class="t">
+      <span class="lab">About</span>
+      <h2>Hi, I'm Povilas</h2>
+      <p class="mut">I'm a student from Vilnius, Lithuania, and I build websites and booking systems for dog groomers. My first one was for my mum's colleague, a groomer, a few years ago. Since then I've built sites for salons in Vilnius and Ireland, and I've learned what groomers actually need: fewer calls while your hands are full, fewer no-shows, and clients who rebook on time.</p>
+      <p class="mut">You deal with me directly, no agency and no sales team. I make a free preview with your own photos and prices, you tell me what to change, and you only pay when you're happy. After that, small changes are free, forever.</p>
+      <p class="mut">Want to check I'm real? Message me on WhatsApp, or ask any of the salons above.</p>
+      <div class="facts"><div><b>Direct</b><br><span class="mut">One person, one WhatsApp</span></div><div><b>Fast</b><br><span class="mut">Preview in a couple of days</span></div><div><b>Fair</b><br><span class="mut">Pay only when you're happy</span></div></div>
+    </div>
+  </div>
 </section>
 
 <section id="contact" style="border-top:0">
@@ -141,4 +178,4 @@ footer{padding-block:40px;color:var(--mut);font-size:.9rem;border-top:1px solid 
 
 <footer>© 2026 Pov's Studio · Websites for dog groomers · Vilnius, Lithuania</footer>
 </div>
-<style>@media(max-width:520px){.about{grid-template-columns:1fr!important}}</style></body></html>
+</body></html>
