@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tanya&#x27;s Tidy Tails · Book online (preview)</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--acc:#2f6b5a;--acc2:#e7f2ee;--bg:#fbfaf7;--card:#fff;--fg:#1c1b19;--mut:#6c675f;--line:#e9e4dc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Inter,system-ui,sans-serif}
+.pv{background:var(--fg);color:#fff;font-size:.85rem;padding:9px 16px;text-align:center}
+.pv a{color:#fff}
+.w{max-width:980px;margin:0 auto;padding:0 18px}
+header{padding:34px 0 18px;display:grid;gap:10px}
+h1,h2{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.15}
+h1{font-size:clamp(2rem,5vw,3rem)}h2{font-size:1.3rem}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--mut);font-size:.95rem}
+.stars{color:#e2a400;letter-spacing:1px}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px;align-items:start;padding-bottom:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:16px}
+.lab{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 14px;font:inherit;font-size:.93rem;cursor:pointer;color:var(--fg)}
+.chip small{color:var(--mut)}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}.chip.on small{color:#ffffffcc}
+.chip:disabled{opacity:.35;cursor:not-allowed}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.day{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 0;text-align:center;font:inherit;font-size:.8rem;cursor:pointer;color:var(--fg)}
+.day b{display:block;font-size:1.05rem}
+.day.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.day:disabled{opacity:.3;cursor:not-allowed}
+input{width:100%;font:inherit;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.go{background:var(--acc);color:#fff;border:0;border-radius:999px;padding:14px;font:inherit;font-weight:600;cursor:pointer}
+.go:disabled{opacity:.4}
+.sum{display:flex;justify-content:space-between;color:var(--mut);font-size:.93rem}
+.ok{background:var(--acc2);border-radius:16px;padding:18px;display:grid;gap:8px}
+.side{display:grid;gap:16px}
+blockquote{margin:0;font-family:Fraunces,Georgia,serif;font-size:1.1rem;line-height:1.45}
+.hrs{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:.92rem}
+.hrs span:nth-child(odd){color:var(--mut)}
+.feat{display:grid;gap:8px;font-size:.93rem}
+.feat div{display:flex;gap:10px}.feat i{font-style:normal;color:var(--acc);font-weight:700}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mut);font-size:.88rem}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.days{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style></head><body>
+<div class="pv">✨ Preview made for <b id="pvn"></b> by <a href="https://povsstudio.com" target="_blank">Pov's Studio</a> · example prices, I'd use yours</div>
+<div class="w">
+<header><span class="lab" id="town"></span><h1 id="nm"></h1>
+<div class="meta"><span><span class="stars" id="st"></span> <b id="rt"></b> · <span id="rc"></span> Google reviews</span><span id="ad"></span></div></header>
+<div class="grid">
+<div class="card" id="bk">
+  <h2>Book your dog's groom</h2>
+  <div><div class="lab">1. Service</div><div class="chips" id="svc"></div></div>
+  <div><div class="lab">2. Dog size</div><div class="chips" id="sz"></div></div>
+  <div><div class="lab">3. Day</div><div class="days" id="dy"></div></div>
+  <div><div class="lab">4. Time</div><div class="chips" id="tm"><span class="sum">Pick a day first</span></div></div>
+  <div class="two"><input id="dn" placeholder="Dog's name"><input id="ph" placeholder="Your phone"></div>
+  <div class="sum"><span id="sl">Choose a service</span><b id="pr"></b></div>
+  <button class="go" id="go" disabled>Book now</button>
+</div>
+<div class="side">
+  <div class="card"><blockquote id="rv"></blockquote><span class="sum">Google review</span></div>
+  <div class="card"><div class="lab">What happens after booking</div><div class="feat">
+    <div><i>✓</i><span>You get a notification on your phone instantly</span></div>
+    <div><i>✓</i><span>Client gets a confirmation + reminder the day before</span></div>
+    <div><i>✓</i><span>Fewer calls mid-groom, fewer no-shows</span></div>
+    <div><i>✓</i><span>You change prices and hours yourself, any time</span></div></div></div>
+  <div class="card"><div class="lab">Opening hours</div><div class="hrs" id="hr"></div></div>
+</div></div>
+<footer>Preview by Pov's Studio · Want it live on your own site? WhatsApp +370 658 14219 · <a href="https://povsstudio.com">povsstudio.com</a></footer>
+</div>
+<script>
+const D={"name": "Tanya's Tidy Tails", "town": "Warrington", "addr": "27 King Edward St, Padgate, Warrington WA1 3SL", "rating": 5.0, "n": 43, "hours": {"Mon": "Closed", "Tue": "8:30 AM – 4:00 PM", "Wed": "8:30 AM – 5:00 PM", "Thu": "8:30 AM – 4:00 PM", "Fri": "Closed", "Sat": "8:00 AM – 5:00 PM", "Sun": "Closed"}, "review": "I took my westie puppy Luna to have a groom with Tanya for the first time today and she looks so beautiful and smells amazing!", "acc": "#5b3fa8", "acc2": "#eee9fb"};document.documentElement.style.setProperty('--acc',D.acc);document.documentElement.style.setProperty('--acc2',D.acc2);
+const $=i=>document.getElementById(i);
+$('pvn').textContent=D.name;$('nm').textContent=D.name;$('town').textContent='Dog grooming · '+D.town;$('rt').textContent=D.rating;$('rc').textContent=D.n;$('st').textContent='★★★★★';$('ad').textContent=D.addr;$('rv').textContent='“'+D.review+'”';
+const DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+DN.forEach(d=>{const v=D.hours[d]||'—';$('hr').insertAdjacentHTML('beforeend',`<span>${d}</span><span>${v}</span>`)});
+const S=[['Full groom',[35,45,60]],['Bath & tidy',[25,32,40]],['Puppy intro',[20,20,20]],['Nail clip',[8,8,10]]],Z=['Small','Medium','Large'];
+let st={s:null,z:null,d:null,t:null};
+function chips(el,arr,key,lab){el.innerHTML='';arr.forEach((a,i)=>{const b=document.createElement('button');b.className='chip';b.innerHTML=lab(a,i);b.onclick=()=>{st[key]=i;if(key==='d')st.t=null;render()};if(st[key]===i)b.classList.add('on');el.append(b)})}
+function open(d){const v=D.hours[DN[(d.getDay()+6)%7]];return v&&!/Closed/i.test(v)}
+function hm(t,pm){let[h,m]=t.split(':').map(Number);m=m||0;if(pm&&h<12)h+=12;return h*60+m}
+function slots(d){const v=D.hours[DN[(d.getDay()+6)%7]]||'';let a=540,b=1020;const m=v.match(/(\d{1,2}(?::\d\d)?)\s*(AM|PM)?\s*[–-]\s*(\d{1,2}(?::\d\d)?)\s*(AM|PM)?/);if(m){const p2=m[4]==='PM';const p1=m[2]?m[2]==='PM':p2&&+m[1].split(':')[0]<+m[3].split(':')[0];a=hm(m[1],p1);b=hm(m[3],p2)}const r=[];for(let t=a;t<=b-60&&r.length<6;t+=90)r.push(Math.floor(t/60)+':'+String(t%60).padStart(2,'0'));return r.length?r:['10:00','11:30','13:00']}
+const days=[];for(let i=1;days.length<14&&i<30;i++){const d=new Date();d.setDate(d.getDate()+i);days.push(d)}
+function render(){
+ chips($('svc'),S,'s',a=>a[0]);
+ chips($('sz'),Z,'z',(a,i)=>a+(st.s!==null?` <small>£${S[st.s][1][i]}</small>`:''));
+ $('dy').innerHTML='';days.slice(0,window.innerWidth<760?8:14).forEach((d,i)=>{const b=document.createElement('button');b.className='day'+(st.d===i?' on':'');b.innerHTML=`${DN[(d.getDay()+6)%7]}<b>${d.getDate()}</b>`;b.disabled=!open(d);b.onclick=()=>{st.d=i;st.t=null;render()};$('dy').append(b)});
+ if(st.d!==null){const T=slots(days[st.d]);window._T=T;chips($('tm'),T,'t',a=>a);[...$('tm').children].forEach((b,i)=>{if((st.d*3+i)%4===1)b.disabled=true})}
+ const p=st.s!==null&&st.z!==null?S[st.s][1][st.z]:null;$('pr').textContent=p?'£'+p:'';
+ $('sl').textContent=st.s!==null?S[st.s][0]+(st.z!==null?' · '+Z[st.z]:''):'Choose a service';
+ $('go').disabled=!(st.s!==null&&st.z!==null&&st.d!==null&&st.t!==null);
+}
+$('go').onclick=()=>{const d=days[st.d];const dog=$('dn').value.trim()||'your dog';$('bk').innerHTML=`<div class="ok"><h2>Booked! 🐾</h2><p>${S[st.s][0]} for <b>${dog.replace(/</g,'')}</b>, ${DN[(d.getDay()+6)%7]} ${d.getDate()} at ${window._T[st.t]}.</p><p class="sum">This is a preview, so no real booking was made. In the live version ${D.name} gets a notification straight away and the client gets a reminder the day before.</p></div><button class="go" onclick="location.reload()">Try again</button>`};
+render();
+</script></body></html>
