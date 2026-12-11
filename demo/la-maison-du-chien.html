@@ -1,0 +1,212 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La Maison du Chien · Booking preview</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f7f2ea;--card:#fffdf9;--fg:#2a2230;--mut:#776d7c;--line:#e8dfd2;--acc:#5b3a5e;--acc2:#efe4ee;--gold:#b88a4a;--ok:#2f6b5a;--okbg:#e6f1ec;--warn:#9a4b2b;--warnbg:#fbece4;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 Inter,system-ui,-apple-system,sans-serif}
+.pv{background:var(--fg);color:#fff;font-size:.8rem;text-align:center;padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.w{max-width:960px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;margin:0;line-height:1.1;text-wrap:balance;font-weight:600}
+h1{font-size:clamp(2.4rem,7vw,3.6rem)}h2{font-size:1.65rem}h3{font-size:1.25rem}
+.lab{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .w{display:flex;gap:6px;padding-block:10px;overflow-x:auto}
+.tab{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font:inherit;font-size:.88rem;color:var(--fg);text-decoration:none;white-space:nowrap}
+.tab.on{background:var(--acc);border-color:var(--acc);color:#fff}
+header.hero{padding-block:34px 22px;display:grid;gap:12px}
+.hero p{margin:0;color:var(--mut);max-width:60ch}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badge{background:var(--acc2);color:var(--acc);border-radius:999px;padding:5px 12px;font-size:.82rem;font-weight:500}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px;align-items:start;padding-bottom:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:16px;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 14px;font:inherit;font-size:.9rem;cursor:pointer;color:var(--fg)}
+.chip small{color:var(--mut)}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}.chip.on small{color:#ffffffcc}
+.chip:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.day{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 0;text-align:center;font:inherit;font-size:.75rem;cursor:pointer;color:var(--fg)}
+.day b{display:block;font-size:1.05rem}
+.day.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.day:disabled{opacity:.3;cursor:not-allowed}
+input,select,textarea{width:100%;font:inherit;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--fg)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.go{background:var(--acc);color:#fff;border:0;border-radius:999px;padding:14px;font:inherit;font-weight:600;cursor:pointer}
+.go:disabled{opacity:.35;cursor:not-allowed}
+.go.alt{background:var(--card);color:var(--acc);border:1px solid var(--acc)}
+.sum{display:flex;justify-content:space-between;gap:10px;color:var(--mut);font-size:.9rem}
+.tick{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;color:var(--fg)}
+.tick input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--acc)}
+.ok{background:var(--okbg);border-radius:16px;padding:16px;display:grid;gap:6px}
+.side{display:grid;gap:16px;min-width:0}
+.feat{display:grid;gap:8px;font-size:.9rem}
+.feat div{display:flex;gap:10px}.feat i{font-style:normal;color:var(--gold);font-weight:700}
+.phone{background:#eef0f3;border-radius:22px;padding:14px;display:grid;gap:8px}
+.sms{background:#fff;border-radius:16px 16px 16px 4px;padding:10px 12px;font-size:.86rem;max-width:92%;box-shadow:0 1px 0 #0000000d}
+.sms u{color:#2d5fa8}
+.sms .t{display:block;color:var(--mut);font-size:.72rem;margin-bottom:2px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pick{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:18px;display:grid;gap:6px;text-align:left;font:inherit;color:var(--fg);cursor:pointer;text-decoration:none}
+.pick:hover{border-color:var(--acc)}
+.pick span{color:var(--mut);font-size:.88rem}
+.full{background:var(--warnbg);color:var(--warn);border-radius:14px;padding:12px 14px;font-size:.88rem}
+/* admin */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:2rem;line-height:1}
+.stat span{color:var(--mut);font-size:.82rem}
+.row{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row .tm{font-weight:600;font-variant-numeric:tabular-nums}
+.row .who b{display:block}.row .who span{color:var(--mut);font-size:.85rem}
+.pill{font-size:.75rem;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.p-ok{background:var(--okbg);color:var(--ok)}.p-wait{background:var(--acc2);color:var(--acc)}.p-x{background:var(--warnbg);color:var(--warn)}
+.alert{background:var(--warnbg);border-radius:16px;padding:14px 16px;display:grid;gap:10px}
+.alert .go{padding:10px 14px;font-size:.9rem}
+.wl{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:.9rem}
+.wl:first-of-type{border-top:0}
+.wl .n{color:var(--mut);font-variant-numeric:tabular-nums}
+.wl span{color:var(--mut);font-size:.82rem;display:block}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--fg);color:#fff;border-radius:14px;padding:12px 16px;font-size:.9rem;max-width:calc(100% - 32px);box-shadow:0 8px 30px #0003;z-index:10}
+footer{border-top:1px solid var(--line);padding-block:22px 40px;color:var(--mut);font-size:.85rem}
+footer a{color:var(--acc)}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.days{grid-template-columns:repeat(4,minmax(0,1fr))}.split{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat b{font-size:1.6rem}}
+</style>
+</head><body>
+
+<div class="pv">✨ Preview made for La Maison du Chien by Pov's Studio · example prices &amp; hours, I'd use yours</div>
+<nav class="tabs"><div class="w">
+  <a class="tab" href="#home" data-v="home">Client page</a>
+  <a class="tab" href="#book" data-v="book">Book (existing clients)</a>
+  <a class="tab" href="#waitlist" data-v="waitlist">Join waiting list</a>
+  <a class="tab" href="#aine" data-v="aine">Áine's view</a>
+</div></nav>
+
+<!-- HOME -->
+<section class="w" id="v-home">
+  <header class="hero">
+    <span class="lab">Dog grooming · Abbeyside, Dungarvan</span>
+    <h1>La Maison du Chien</h1>
+    <p>A luxury beauty parlour for your dog, run by Registered Veterinary Nurse Áine. One-to-one grooming in a calm, stress-free salon, by appointment only.</p>
+    <div class="badges"><span class="badge">Registered Veterinary Nurse</span><span class="badge">One dog at a time</span><span class="badge">★ 5.0 on Google</span></div>
+  </header>
+  <div class="full">My client list is currently full. Existing clients can book below, and new clients can join the waiting list. You'll be contacted as soon as a space opens.</div>
+  <div class="split" style="margin-block:16px 22px">
+    <a class="pick" href="#book"><h3>I'm an existing client</h3><span>Pick a service and a time that suits you. You'll get a reminder before your appointment.</span></a>
+    <a class="pick" href="#waitlist"><h3>I'm new</h3><span>Join the waiting list in under a minute. Just your dog's breed and when they were last groomed.</span></a>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="lab">Good to know</div><div class="feat">
+      <div><i>✦</i><span>Your appointment time is booked exclusively for your dog.</span></div>
+      <div><i>✦</i><span>All dogs must be microchipped or wear an ID tag.</span></div>
+      <div><i>✦</i><span>Poodle crosses: regular grooms stop matting. Áine will suggest a grooming plan that keeps your dog comfortable.</span></div>
+      <div><i>✦</i><span>Payment is due on collection.</span></div></div></div>
+    <div class="card"><div class="lab">Find us</div><div>Sarsfield St, Abbeyside<br>Dungarvan, Co. Waterford<br>X35 HK59</div><div class="sum"><span>087 639 2819</span></div></div>
+  </div>
+</section>
+
+<!-- BOOK -->
+<section class="w" id="v-book" hidden>
+  <header class="hero"><span class="lab">Existing clients</span><h2>Book your dog's groom</h2></header>
+  <div class="grid">
+    <div class="card" id="bk">
+      <div><div class="lab">1. Service</div><div class="chips" id="svc"></div></div>
+      <div><div class="lab">2. Dog size</div><div class="chips" id="sz"></div></div>
+      <div><div class="lab">3. Day</div><div class="days" id="dy"></div></div>
+      <div><div class="lab">4. Time</div><div class="chips" id="tm"><span class="sum">Pick a day first</span></div></div>
+      <div class="two"><input id="dn" placeholder="Dog's name"><input id="ph" placeholder="Your mobile"></div>
+      <label class="tick"><input type="checkbox" id="c1"><span>My dog is microchipped or wears an ID tag</span></label>
+      <label class="tick"><input type="checkbox" id="c2"><span>I give permission to seek emergency vet treatment if Áine thinks it's needed</span></label>
+      <div class="sum"><span id="sl">Choose a service</span><b id="pr"></b></div>
+      <button class="go" id="go" disabled>Book appointment</button>
+    </div>
+    <div class="side">
+      <div class="card"><div class="lab">What your client gets</div>
+        <div class="phone">
+          <div class="sms"><span class="t">Day before · 6pm</span>Hi Sarah, just a reminder that Luna's groom at La Maison du Chien is tomorrow at 10:00 🐾 Can't make it? Tap to cancel: <u>lmdc.ie/c/8f2k</u></div>
+          <div class="sms"><span class="t">Morning of · 8am</span>See you at 10:00 today! Sarsfield St, Abbeyside.</div>
+        </div>
+        <span class="sum">If they cancel with the link, the slot is offered to your waiting list straight away.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAITLIST -->
+<section class="w" id="v-waitlist" hidden>
+  <header class="hero"><span class="lab">New clients</span><h2>Join the waiting list</h2><p>Áine takes on new dogs as spaces open. You'll get a text as soon as there's room for yours.</p></header>
+  <div class="grid">
+    <div class="card" id="wlf">
+      <div class="two"><input id="wn" placeholder="Your name"><input id="wp" placeholder="Your mobile"></div>
+      <div class="two"><input id="wd" placeholder="Dog's name"><input id="wb" placeholder="Breed (e.g. Cavapoo)"></div>
+      <input id="wl" placeholder="When & where last groomed? (e.g. Oct, at home)">
+      <button class="go" id="wgo" disabled>Join the waiting list</button>
+    </div>
+    <div class="side"><div class="card"><div class="lab">Why a list?</div><p style="margin:0;color:var(--mut)">Every dog gets Áine's full attention, one at a time. That means a small number of clients, and a fair queue for new ones.</p></div></div>
+  </div>
+</section>
+
+<!-- AINE -->
+<section class="w" id="v-aine" hidden>
+  <header class="hero"><span class="lab">Only you see this · from your phone</span><h2>Good morning, Áine</h2></header>
+  <div class="stats">
+    <div class="stat"><b id="s1">4</b><span>dogs today</span></div>
+    <div class="stat"><b id="s2">17</b><span>this week</span></div>
+    <div class="stat"><b id="s3">6</b><span>on waiting list</span></div>
+  </div>
+  <div class="alert" id="cx" style="margin-top:16px">
+    <div><b>Teddy (Bichon) cancelled Thursday 11:00</b><br><span class="sum" style="display:inline">via the link in his reminder, 2 days' notice</span></div>
+    <button class="go" id="offer">Offer the slot to the waiting list</button>
+  </div>
+  <div class="grid" style="margin-top:16px">
+    <div class="card"><div class="lab">Today</div><div id="today"></div></div>
+    <div class="card"><div class="lab">Waiting list</div><div id="wlist"></div></div>
+  </div>
+</section>
+
+<footer class="w">Preview by Pov's Studio · built by Povilas, one person, so any issue goes straight to me · WhatsApp +370 692 85432</footer>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const $=i=>document.getElementById(i);
+function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(()=>e.hidden=true,3800)}
+/* routing */
+const V=['home','book','waitlist','aine'];
+function route(){const h=(location.hash||'#home').slice(1);const v=V.includes(h)?h:'home';V.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));window.scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+/* booking */
+const S=[['Full groom',[45,55,70]],['Bath & tidy',[30,38,48]],['Puppy intro',[25,25,25]],['Nail trim',[10,10,12]]],Z=['Small','Medium','Large'];
+const DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const OPEN={Tue:1,Wed:1,Thu:1,Fri:1,Sat:1};
+const T=['9:00','10:00','11:30','13:00','14:30'];
+let st={s:null,z:null,d:null,t:null};
+const days=[];for(let i=1;days.length<14&&i<30;i++){const d=new Date();d.setDate(d.getDate()+i);days.push(d)}
+const dn=d=>DN[(d.getDay()+6)%7];
+function chips(el,arr,key,lab,dis){el.innerHTML='';arr.forEach((a,i)=>{const b=document.createElement('button');b.className='chip'+(st[key]===i?' on':'');b.innerHTML=lab(a,i);if(dis&&dis(i))b.disabled=true;b.onclick=()=>{st[key]=i;render()};el.append(b)})}
+function render(){
+ chips($('svc'),S,'s',a=>a[0]);
+ chips($('sz'),Z,'z',(a,i)=>a+(st.s!==null?` <small>€${S[st.s][1][i]}</small>`:''));
+ $('dy').innerHTML='';days.slice(0,innerWidth<760?8:14).forEach((d,i)=>{const b=document.createElement('button');b.className='day'+(st.d===i?' on':'');b.innerHTML=`${dn(d)}<b>${d.getDate()}</b>`;b.disabled=!OPEN[dn(d)];b.onclick=()=>{st.d=i;st.t=null;render()};$('dy').append(b)});
+ if(st.d!==null)chips($('tm'),T,'t',a=>a,i=>(st.d*2+i)%3===1);
+ const p=st.s!==null&&st.z!==null?S[st.s][1][st.z]:null;$('pr').textContent=p?'€'+p:'';
+ $('sl').textContent=st.s!==null?S[st.s][0]+(st.z!==null?' · '+Z[st.z]:''):'Choose a service';
+ $('go').disabled=!(st.s!==null&&st.z!==null&&st.d!==null&&st.t!==null&&$('c1').checked&&$('c2').checked);
+}
+['c1','c2'].forEach(i=>$(i).onchange=render);
+$('go').onclick=()=>{const d=days[st.d];const dog=($('dn').value.trim()||'your dog').replace(/[<>&]/g,'');$('bk').innerHTML=`<div class="ok"><h3>Booked 🐾</h3><p style="margin:0">${S[st.s][0]} for <b>${dog}</b>, ${dn(d)} ${d.getDate()} at ${T[st.t]}.</p><span class="sum">This is a preview, so nothing was really booked. In the live version Áine gets a notification and you get a text the day before and the morning of.</span></div><button class="go alt" onclick="location.reload()">Try again</button>`};
+render();
+/* waitlist */
+const wf=['wn','wp','wd','wb','wl'];wf.forEach(i=>$(i).oninput=()=>$('wgo').disabled=!wf.every(k=>$(k).value.trim()));
+$('wgo').onclick=()=>{const dog=$('wd').value.trim().replace(/[<>&]/g,'');$('wlf').innerHTML=`<div class="ok"><h3>You're on the list ✨</h3><p style="margin:0"><b>${dog}</b> is number 7. You'll get a text as soon as a space opens.</p><span class="sum">Preview only, nothing was sent.</span></div>`};
+/* admin */
+const today=[['9:00','Bella','Cockapoo · full groom','ok','Reminded'],['10:00','Luna','Cavapoo · full groom','ok','Reminded'],['11:30','Max','Shih Tzu · bath & tidy','ok','Reminded'],['13:00','Rosie','Westie · full groom','wait','New dog']];
+$('today').innerHTML=today.map(r=>`<div class="row"><span class="tm">${r[0]}</span><div class="who"><b>${r[1]}</b><span>${r[2]}</span></div><span class="pill p-${r[3]}">${r[4]}</span></div>`).join('');
+let W=[['Sarah K.','Cavapoo','last groomed Oct, Waterford'],['Mark D.','Labradoodle','never been groomed'],['Ciara O.','Shih Tzu','Sept, at home'],['John P.','Bichon','Aug, Lismore'],['Emma R.','Cockapoo','Nov, Tramore'],['Niamh B.','Maltese','Oct, Dungarvan']];
+function wl(){$('wlist').innerHTML=W.map((r,i)=>`<div class="wl"><span class="n">${i+1}</span><div><b>${r[1]}</b> · ${r[0]}<span>${r[2]}</span></div><span class="pill p-wait">waiting</span></div>`).join('');$('s3').textContent=W.length}
+wl();
+$('offer').onclick=()=>{const f=W.shift();wl();$('cx').innerHTML=`<div><b>Thursday 11:00 is filled ✓</b><br><span class="sum" style="display:inline">${f[0]} (${f[1]}) got a text and accepted. Nothing for you to do.</span></div>`;$('cx').style.background='var(--okbg)';toast(`Slot offered to ${f[0]}, accepted`)};
+</script>
+</body></html>
