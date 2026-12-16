@@ -1,0 +1,311 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pup Coature · Book a groom</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#141414">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--ink:#141414;--ink2:#2a2a2a;--paper:#f7f4ef;--card:#fff;--sand:#ece5da;--mut:#7a746c;--line:#e4ddd2;--sea:#2e4b4c;--seal:#e3ecea;--gold:#a88553;--ok:#2e5b4c;color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+html{overflow-x:clip}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.w{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:300;margin:0;letter-spacing:-.02em;line-height:1.02;text-wrap:balance}
+.eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);font-weight:500}
+a{color:inherit}
+button{font:inherit;color:inherit}
+
+/* preview bar */
+.pv{background:var(--ink);color:#cfc8bd;font-size:.78rem;text-align:center;padding:9px 16px;letter-spacing:.02em}
+.pv b{color:#fff;font-weight:500}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
+nav.solid{background:rgba(247,244,239,.78);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-color:var(--line)}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:Fraunces,serif;font-weight:400;letter-spacing:.32em;font-size:.95rem;text-decoration:none;text-transform:uppercase}
+.logo small{display:block;font-family:Inter,sans-serif;letter-spacing:.3em;font-size:.55rem;color:var(--mut);margin-top:2px}
+.navlinks{display:flex;gap:28px;align-items:center;font-size:.9rem}
+.navlinks a{text-decoration:none;color:var(--ink2)}.navlinks a.btn{color:#fff}
+@media (max-width:700px){.navlinks a.hide{display:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 22px;background:var(--ink);color:#fff;font-weight:500;font-size:.92rem;cursor:pointer;text-decoration:none;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,opacity .25s}
+.btn:hover{transform:translateY(-1px);background:#000}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.btn.sm{padding:9px 16px;font-size:.85rem}
+.btn[disabled]{opacity:.3;pointer-events:none}
+
+/* hero */
+.hero{min-height:calc(100svh - 100px);display:flex;flex-direction:column;justify-content:center;padding-block:60px 40px;position:relative}
+.hero h1{font-size:clamp(3rem,10vw,7.6rem);max-width:11ch}
+.hero h1 .it{font-style:italic;color:var(--sea)}
+.hero p.lead{font-size:clamp(1.05rem,2vw,1.3rem);color:var(--ink2);max-width:34ch;margin:28px 0 36px}
+.line{display:block;overflow:hidden;padding-bottom:.06em}.line>span{display:inline-block}
+.hero .meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:56px;font-size:.85rem;color:var(--mut)}
+.hero .meta b{display:block;font-family:Fraunces,serif;font-weight:400;font-size:1.6rem;color:var(--ink)}
+.orb{position:absolute;right:-8vw;top:8%;width:min(52vw,620px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#dfe9e6 0%,#c9d8d4 40%,rgba(201,216,212,0) 70%);z-index:-1;filter:blur(2px)}
+.orb2{position:absolute;left:-10vw;bottom:-6%;width:min(40vw,420px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#efe2cf 0%,rgba(239,226,207,0) 68%);z-index:-1}
+
+/* promise */
+.promise{padding-block:110px;border-top:1px solid var(--line)}
+.promise h2{font-size:clamp(2.2rem,5.4vw,4.2rem);max-width:16ch}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:64px}
+@media (max-width:800px){.pgrid{grid-template-columns:1fr;gap:28px}}
+.pgrid div{border-top:1px solid var(--ink);padding-top:18px}
+.pgrid h3{font-size:1.5rem;margin-bottom:10px}
+.pgrid p{margin:0;color:var(--ink2);max-width:34ch}
+
+/* services */
+.services{padding-block:110px;background:var(--ink);color:#f1ece4}
+.services .eyebrow{color:#9a938a}
+.services h2{font-size:clamp(2.2rem,5.4vw,4.2rem);max-width:14ch}
+.slist{margin-top:56px;border-top:1px solid #333}
+.srow{display:grid;grid-template-columns:1fr auto;gap:12px 24px;align-items:baseline;padding:26px 0;border-bottom:1px solid #333;cursor:pointer;transition:padding .35s cubic-bezier(.2,.8,.2,1)}
+.srow:hover{padding-left:12px}
+.srow h3{font-size:clamp(1.4rem,3vw,2rem)}
+.srow h3 em{color:#b9c9c6;font-style:italic}
+.srow .dur{color:#9a938a;font-size:.88rem;white-space:nowrap}
+.srow p{grid-column:1/-1;margin:0;color:#b5aea4;max-width:62ch;font-size:.95rem}
+
+/* booking */
+.book{padding-block:110px 130px}
+.book h2{font-size:clamp(2.2rem,5.4vw,4.2rem)}
+.bwrap{display:grid;grid-template-columns:1fr 340px;gap:32px;margin-top:48px;align-items:start}
+@media (max-width:900px){.bwrap{grid-template-columns:1fr}}
+.panel{background:var(--card);border-radius:28px;padding:clamp(22px,4vw,40px);box-shadow:0 1px 0 rgba(0,0,0,.04),0 30px 60px -30px rgba(20,20,20,.18);min-width:0}
+.steps{display:flex;gap:8px;margin-bottom:30px}
+.steps i{flex:1;height:3px;border-radius:3px;background:var(--sand);overflow:hidden;position:relative}
+.steps i b{position:absolute;inset:0;background:var(--ink);transform-origin:left;transform:scaleX(0);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.steps i.on b{transform:scaleX(1)}
+.stage{min-height:360px}
+.stage h3{font-size:1.9rem;margin-bottom:6px}
+.stage .sub{color:var(--mut);margin:0 0 24px;font-size:.95rem}
+.opts{display:grid;gap:10px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:14px;text-align:left;width:100%;border:1px solid var(--line);background:#fff;border-radius:18px;padding:16px 18px;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.opt:hover{border-color:#bdb4a7}
+.opt.on{border-color:var(--ink);background:#faf8f5;box-shadow:inset 0 0 0 1px var(--ink)}
+.opt b{font-weight:500;display:block}
+.opt span{color:var(--mut);font-size:.85rem}
+.opt .r{text-align:right;white-space:nowrap;font-size:.85rem;color:var(--mut)}
+.sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:520px){.sizes{grid-template-columns:repeat(2,1fr)}}
+.sizes .opt{flex-direction:column;align-items:flex-start;gap:2px}
+label.f{display:block;margin-bottom:16px}
+label.f span{display:block;font-size:.8rem;color:var(--mut);margin-bottom:6px}
+input,select,textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:14px;padding:13px 15px;background:#fff;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,20,20,.06)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.row2{grid-template-columns:1fr}}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;margin-bottom:22px}
+.days::-webkit-scrollbar{display:none}
+.day{flex:0 0 66px;border:1px solid var(--line);background:#fff;border-radius:18px;padding:10px 0;text-align:center;cursor:pointer;transition:all .2s}
+.day small{display:block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.day b{display:block;font-family:Fraunces,serif;font-weight:400;font-size:1.5rem;line-height:1.2}
+.day em{display:block;font-style:normal;font-size:.66rem;color:var(--sea)}
+.day.on{background:var(--ink);border-color:var(--ink);color:#fff}.day.on small,.day.on em{color:#cfc8bd}
+.day[disabled]{opacity:.35;pointer-events:none}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.time{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 0;cursor:pointer;font-weight:500;transition:all .2s}
+.time.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.note{display:flex;gap:10px;align-items:flex-start;background:var(--seal);color:var(--sea);border-radius:16px;padding:12px 14px;font-size:.86rem;margin-top:18px}
+.nav2{display:flex;justify-content:space-between;align-items:center;margin-top:30px;gap:12px}
+.back{background:none;border:0;color:var(--mut);cursor:pointer;padding:8px 0;font-size:.92rem}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;color:var(--ink2);margin-top:6px}
+.chk input{width:18px;height:18px;margin-top:3px;flex:0 0 auto;accent-color:var(--ink)}
+
+/* summary */
+.sum{position:sticky;top:84px;background:var(--ink);color:#efe9e0;border-radius:28px;padding:28px}
+.sum .eyebrow{color:#9a938a}
+.sum h4{font-family:Fraunces,serif;font-weight:300;font-size:1.6rem;margin:8px 0 18px}
+.sum dl{margin:0;display:grid;gap:14px}
+.sum dt{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:#8d867c}
+.sum dd{margin:2px 0 0;font-size:.98rem}
+.sum .empty{color:#6f6961}
+@media (max-width:900px){.sum{position:static}.sum.fin{display:none}}
+
+/* done */
+.done{text-align:center;padding-block:20px}
+.tick{width:84px;height:84px;margin:0 auto 22px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+.tick svg{width:38px;height:38px}
+.tick path{stroke-dasharray:40;stroke-dashoffset:40}
+.done h3{font-size:2.2rem}
+.done p{color:var(--ink2);max-width:40ch;margin:10px auto}
+.card2{background:var(--paper);border-radius:20px;padding:18px 20px;text-align:left;max-width:420px;margin:24px auto 0;font-size:.92rem}
+.card2 div{display:flex;justify-content:space-between;gap:14px;padding:6px 0;border-bottom:1px solid var(--line)}.card2 div:last-child{border:0}
+.card2 span{color:var(--mut)}
+
+/* policies & footer */
+.pol{padding-block:90px;border-top:1px solid var(--line)}
+.polg{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:40px}
+@media (max-width:860px){.polg{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.polg{grid-template-columns:1fr}}
+.polg h3{font-size:1.25rem;margin-bottom:8px}.polg p{margin:0;color:var(--ink2);font-size:.92rem}
+footer{background:var(--ink);color:#9a938a;padding-block:56px;font-size:.85rem}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer .logo{color:#f1ece4}
+.rv{opacity:0;transform:translateY(28px)}
+.no-js .rv,.reduce .rv{opacity:1;transform:none}
+</style>
+</head>
+<body class="no-js">
+<div class="pv">Preview built for <b>Pup Coature</b> · booking stays on your own site · by Pov's Studio</div>
+
+<nav id="nav"><div class="w">
+  <a class="logo" href="#top">Pup Coature<small>Dalkey · Grooming Atelier</small></a>
+  <div class="navlinks"><a class="hide" href="#services">Services</a><a class="hide" href="#policies">Before you come</a><a class="btn sm" href="#book">Book</a></div>
+</div></nav>
+
+<header class="hero w" id="top">
+  <div class="orb" aria-hidden="true"></div><div class="orb2" aria-hidden="true"></div>
+  <p class="eyebrow rv">Grooming atelier &amp; curated boutique · Dalkey</p>
+  <h1><span class="line"><span>Health</span></span><span class="line"><span>before</span></span><span class="line"><span class="it">style.</span></span></h1>
+  <p class="lead rv">A calm, one-to-one groom built around your dog's comfort. Pick a time that suits you, right here, in under a minute.</p>
+  <div class="rv"><a class="btn" href="#book">Book a groom <span aria-hidden="true">→</span></a></div>
+  <div class="meta rv"><div><b>5.0</b>Google rating</div><div><b>1:1</b>One dog at a time</div><div><b>ICMG</b>Certified master groomer</div></div>
+</header>
+
+<section class="promise"><div class="w">
+  <p class="eyebrow rv">The Pup Coature promise</p>
+  <h2 class="rv">Every coat assessed. Every dog given time.</h2>
+  <div class="pgrid">
+    <div class="rv"><h3>Calm first</h3><p>No rushing, no crowded room. Your dog is the only one on the table.</p></div>
+    <div class="rv"><h3>Coat-aware</h3><p>Times adjust to size and coat, so a doodle and a terrier never get squeezed into the same slot.</p></div>
+    <div class="rv"><h3>Kept in the loop</h3><p>A confirmation the moment you book and a reminder the day before. Change or cancel with one tap.</p></div>
+  </div>
+</div></section>
+
+<section class="services" id="services"><div class="w">
+  <p class="eyebrow rv">Services</p>
+  <h2 class="rv">From a quick refresh to the full ritual.</h2>
+  <div class="slist" id="slist"></div>
+</div></section>
+
+<section class="book" id="book"><div class="w">
+  <p class="eyebrow rv">Book online</p>
+  <h2 class="rv">Your groom, in four steps.</h2>
+  <div class="bwrap">
+    <div class="panel rv">
+      <div class="steps" id="steps"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+      <div class="stage" id="stage"></div>
+    </div>
+    <aside class="sum rv" aria-live="polite">
+      <p class="eyebrow">Your booking</p>
+      <h4 id="sumT">Nothing picked yet</h4>
+      <dl id="sumL"></dl>
+    </aside>
+  </div>
+</div></section>
+
+<section class="pol" id="policies"><div class="w">
+  <p class="eyebrow rv">Before you come</p>
+  <h2 class="rv" style="font-size:clamp(2rem,4.6vw,3.4rem)">Good to know.</h2>
+  <div class="polg">
+    <div class="rv"><h3>Arrive 5 min early</h3><p>So your dog can settle in before we start.</p></div>
+    <div class="rv"><h3>Pick-up text</h3><p>We'll text you 20 minutes before the groom is finished.</p></div>
+    <div class="rv"><h3>24h notice</h3><p>Late cancellations and no-shows are charged in full.</p></div>
+    <div class="rv"><h3>Payment</h3><p>Card or exact cash. Heavily matted coats may need extra time.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="w"><a class="logo" href="#top">Pup Coature<small>Dalkey · Co. Dublin</small></a><div>Booking preview · prices and times are placeholders you'd set yourself</div></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const SIZES=[['S','Small','e.g. Shih Tzu',1],['M','Medium','e.g. Cocker',1.2],['L','Large','e.g. Labradoodle',1.45],['XL','Extra large','e.g. Bernese',1.75]];
+const SV=[
+ {n:'Full Groom',t:'From Ruffled to Regal',d:'Bath, blow-dry, full styled cut, nails, ears and hygiene tidy. Velvet Coat deshedding for double coats.',m:120,sized:1},
+ {n:'Mini Groom',t:'The Ultimate Glow-Up',d:'Spa bath, facial and ear cleanse, blow-dry, brush-out with light dematting, pawdicure and hygiene tidy.',m:90,sized:1},
+ {n:'Wash & Dry',t:'The Après-Beach Refresh',d:'Double shampoo and condition, brush-out, ear clean and nail clip.',m:60,sized:1},
+ {n:'Hand Stripping',t:'The Natural Beauty',d:'For wire coats. Pre and post-bath stripping and styling, charged by the hour.',m:60,sized:1},
+ {n:'Express Styling',t:'Flawless in a Flash',d:'Revitalising brush-out, detailing and nail clip. Strictly dry, no bath.',m:20,sized:0},
+ {n:'Puppy’s First Groom',t:'A Gentle Introduction',d:'First of five short sessions over five weeks, so grooming feels normal from day one.',m:45,sized:0},
+ {n:'Luxury Pawdicure',t:'Micro-appointment',d:'Nails, paw balm and a tidy. In and out.',m:15,sized:0}
+];
+const ADD=[['Blueberry Bliss Facial',10],['Ozone spa therapy',20],['De-matting (up to 30 min)',30]];
+const st={step:0,sv:null,size:null,add:[],dog:'',breed:'',day:null,time:null,name:'',phone:'',email:'',ok:false};
+const r15=x=>Math.round(x/15)*15;
+function dur(){if(st.sv===null)return 0;const s=SV[st.sv];let m=s.m;if(s.sized&&st.size!==null)m=r15(m*SIZES[st.size][3]);st.add.forEach(i=>m+=ADD[i][1]);return m}
+const fm=m=>m>=60?(Math.floor(m/60)+'h'+(m%60?' '+m%60+'m':'')):m+' min';
+const hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+
+/* calendar: realistic existing bookings, gap-free slots */
+const OPEN=9*60,CLOSE=17*60+30;
+function rng(seed){return()=>{seed=(seed*9301+49297)%233280;return seed/233280}}
+const DAYS=[];(()=>{const t=new Date();t.setHours(0,0,0,0);for(let i=1;DAYS.length<14;i++){const d=new Date(t);d.setDate(t.getDate()+i);const wd=d.getDay();if(wd===0)continue;const r=rng(d.getDate()*31+d.getMonth()*7+3);const busy=[];let cur=OPEN;const n=wd===6?2:Math.floor(r()*3)+1;
+ for(let k=0;k<n;k++){const gap=[0,0,60,90,120][Math.floor(r()*5)];const len=[60,90,120,150][Math.floor(r()*4)];const s=cur+gap;if(s+len>(wd===6?14*60:CLOSE))break;busy.push([s,s+len]);cur=s+len}
+ DAYS.push({d,wd,close:wd===6?14*60:CLOSE,busy})}})();
+function slots(day,len){const out=new Set();const b=day.busy;const free=[];let c=OPEN;b.forEach(([s,e])=>{if(s>c)free.push([c,s]);c=Math.max(c,e)});if(day.close>c)free.push([c,day.close]);
+ free.forEach(([s,e])=>{if(e-s<len)return;out.add(s);out.add(e-len)});return[...out].sort((a,b)=>a-b)}
+const fmtD=d=>d.toLocaleDateString('en-IE',{weekday:'long',day:'numeric',month:'long'});
+
+function sum(){const L=[];if(st.sv!==null){L.push(['Service',SV[st.sv].n+(SV[st.sv].sized&&st.size!==null?' · '+SIZES[st.size][1]:'')]);if(st.add.length)L.push(['Extras',st.add.map(i=>ADD[i][0]).join(', ')]);L.push(['Time on the table',fm(dur())])}
+ if(st.dog||st.breed)L.push(['Dog',[st.dog,st.breed].filter(Boolean).join(', ')]);
+ if(st.day!==null&&st.time!==null)L.push(['When',fmtD(DAYS[st.day].d)+' at '+hm(st.time)]);
+ $('#sumT').textContent=st.sv===null?'Nothing picked yet':SV[st.sv].n;
+ $('#sumL').innerHTML=L.length?L.map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join(''):'<div class="empty">Pick a service to start.</div>'}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function render(dir=1){const S=$('#stage');document.querySelectorAll('#steps i').forEach((e,i)=>e.classList.toggle('on',i<=st.step&&st.step<4||st.step>=4));
+ let h='';
+ if(st.step===0){h=`<h3>What are we booking?</h3><p class="sub">Times adjust to your dog's size and coat.</p><div class="opts">${SV.map((s,i)=>`<button class="opt ${st.sv===i?'on':''}" data-sv="${i}"><div><b>${s.n}</b><span>${s.t}</span></div><div class="r">${s.sized?'from ':''}${fm(s.m)}</div></button>`).join('')}</div>
+  <div class="nav2"><span></span><button class="btn" id="nx" ${st.sv===null?'disabled':''}>Continue</button></div>`}
+ if(st.step===1){const s=SV[st.sv];h=`<h3>Tell us about your dog</h3><p class="sub">So we keep the right amount of time for them.</p>
+  ${s.sized?`<div class="sizes">${SIZES.map((z,i)=>`<button class="opt ${st.size===i?'on':''}" data-sz="${i}"><b>${z[1]}</b><span>${z[2]}</span></button>`).join('')}</div><div style="height:18px"></div>`:''}
+  <div class="row2"><label class="f"><span>Dog's name</span><input id="dog" value="${esc(st.dog)}" placeholder="Bella"></label><label class="f"><span>Breed</span><input id="breed" value="${esc(st.breed)}" placeholder="Cavapoo"></label></div>
+  <p class="eyebrow" style="margin:6px 0 10px">Add a little extra</p><div class="opts">${ADD.map((a,i)=>`<button class="opt ${st.add.includes(i)?'on':''}" data-ad="${i}"><b>${a[0]}</b><div class="r">+${a[1]} min</div></button>`).join('')}</div>
+  <div class="note">⏱ <span>This groom takes about <b>${fm(dur())}</b>. Only times where that fits are shown next.</span></div>
+  <div class="nav2"><button class="back" id="bk">← Back</button><button class="btn" id="nx" ${(s.sized&&st.size===null)||!st.dog?'disabled':''}>Choose a time</button></div>`}
+ if(st.step===2){const len=dur();const d=st.day===null?null:DAYS[st.day];const ts=d?slots(d,len):[];
+  h=`<h3>Pick a day and time</h3><p class="sub">${fm(len)} for ${esc(st.dog||'your dog')}. Next two weeks.</p>
+  <div class="days">${DAYS.map((x,i)=>{const n=slots(x,len).length;return`<button class="day ${st.day===i?'on':''}" data-day="${i}" ${n?'':'disabled'}><small>${x.d.toLocaleDateString('en-IE',{weekday:'short'})}</small><b>${x.d.getDate()}</b><em>${n?n+' free':'full'}</em></button>`}).join('')}</div>
+  ${d?(ts.length?`<div class="times">${ts.map(t=>`<button class="time ${st.time===t?'on':''}" data-t="${t}">${hm(t)}</button>`).join('')}</div>`:'<p class="sub">Fully booked, try another day.</p>'):'<p class="sub">Choose a day above.</p>'}
+  <div class="note">✦ <span>Slots sit right next to existing grooms, so the day runs without awkward gaps.</span></div>
+  <div class="nav2"><button class="back" id="bk">← Back</button><button class="btn" id="nx" ${st.time===null?'disabled':''}>Continue</button></div>`}
+ if(st.step===3){h=`<h3>Your details</h3><p class="sub">You'll get a confirmation straight away and a reminder the day before.</p>
+  <label class="f"><span>Your name</span><input id="name" value="${esc(st.name)}" autocomplete="name" placeholder="Full name"></label>
+  <div class="row2"><label class="f"><span>Mobile</span><input id="phone" value="${esc(st.phone)}" type="tel" autocomplete="tel" placeholder="08x xxx xxxx"></label><label class="f"><span>Email</span><input id="email" value="${esc(st.email)}" type="email" autocomplete="email" placeholder="you@email.com"></label></div>
+  <label class="chk"><input type="checkbox" id="ok" ${st.ok?'checked':''}><span>I understand cancellations need 24 hours' notice, and late cancellations or no-shows are charged in full.</span></label>
+  <div class="nav2"><button class="back" id="bk">← Back</button><button class="btn" id="nx">Confirm booking</button></div>`}
+ if(st.step===4){const d=DAYS[st.day];h=`<div class="done"><div class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <h3>See you soon, ${esc(st.dog)}.</h3><p>Booked for ${fmtD(d.d)} at ${hm(st.time)}. A confirmation is on its way to ${esc(st.email||st.phone)}, and we'll remind you the day before.</p>
+  <div class="card2"><div><span>Service</span><b>${SV[st.sv].n}</b></div><div><span>When</span><b>${hm(st.time)}–${hm(st.time+dur())}</b></div><div><span>Change or cancel</span><b>One tap from your email</b></div></div>
+  <div class="nav2" style="justify-content:center"><button class="btn ghost" id="again">Book another</button></div></div>`}
+ S.innerHTML=h;sum();bind();document.querySelector('.sum').classList.toggle('fin',st.step===4);
+ if(window.gsap&&!reduce){gsap.fromTo(S.children,{opacity:0,y:14*dir},{opacity:1,y:0,duration:.55,ease:'power3.out',stagger:.04});
+  if(st.step===4)gsap.to('.tick path',{strokeDashoffset:0,duration:.7,delay:.25,ease:'power2.out'});}else{const p=S.querySelector('.tick path');if(p)p.style.strokeDashoffset=0}}
+function go(n){const dir=n>st.step?1:-1;st.step=n;render(dir);const p=$('#book').getBoundingClientRect().top;if(p<-40||p>window.innerHeight*.5)window.scrollTo({top:window.scrollY+p-70,behavior:reduce?'auto':'smooth'})}
+function bind(){const S=$('#stage');
+ S.querySelectorAll('[data-sv]').forEach(b=>b.onclick=()=>{st.sv=+b.dataset.sv;st.day=st.time=null;render(0)});
+ S.querySelectorAll('[data-sz]').forEach(b=>b.onclick=()=>{st.size=+b.dataset.sz;st.day=st.time=null;keep();render(0)});
+ S.querySelectorAll('[data-ad]').forEach(b=>b.onclick=()=>{const i=+b.dataset.ad;st.add=st.add.includes(i)?st.add.filter(x=>x!==i):[...st.add,i];st.day=st.time=null;keep();render(0)});
+ S.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{st.day=+b.dataset.day;st.time=null;render(0)});
+ S.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{st.time=+b.dataset.t;render(0)});
+ ['dog','breed','name','phone','email'].forEach(k=>{const e=$('#'+k);if(e)e.oninput=()=>{st[k]=e.value;sum();const nx=$('#nx');if(st.step===1&&nx)nx.disabled=(SV[st.sv].sized&&st.size===null)||!st.dog.trim()}});
+ const ok=$('#ok');if(ok)ok.onchange=()=>st.ok=ok.checked;
+ const nx=$('#nx');if(nx)nx.onclick=()=>{if(st.step===3){keep();if(!st.name.trim()||!st.phone.trim()){flash('Add your name and mobile so we can reach you.');return}if(!st.ok){flash('Please tick the cancellation note.');return}}go(st.step+1)};
+ const bk=$('#bk');if(bk)bk.onclick=()=>{keep();go(st.step-1)};
+ const ag=$('#again');if(ag)ag.onclick=()=>{Object.assign(st,{step:0,sv:null,size:null,add:[],day:null,time:null,ok:false});render(-1)}}
+function keep(){['dog','breed','name','phone','email'].forEach(k=>{const e=$('#'+k);if(e)st[k]=e.value})}
+function flash(t){let n=$('#stage .warn');if(!n){n=document.createElement('div');n.className='note warn';n.style.background='#f6e9e1';n.style.color='#8a4a2c';$('#stage .nav2').before(n)}n.textContent=t;if(window.gsap&&!reduce)gsap.fromTo(n,{x:-6},{x:0,duration:.4,ease:'elastic.out(1,.4)'})}
+
+/* services list */
+$('#slist').innerHTML=SV.map((s,i)=>`<div class="srow rv" data-go="${i}"><h3>${s.n} <em>${s.t}</em></h3><div class="dur">${s.sized?'from ':''}${fm(s.m)} →</div><p>${s.d}</p></div>`).join('');
+document.querySelectorAll('[data-go]').forEach(r=>r.onclick=()=>{st.sv=+r.dataset.go;st.step=1;st.day=st.time=null;render(1);$('#book').scrollIntoView({behavior:reduce?'auto':'smooth'})});
+
+/* motion */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.body.classList.remove('no-js');if(reduce||!window.gsap)document.body.classList.add('reduce');
+addEventListener('scroll',()=>$('#nav').classList.toggle('solid',scrollY>20),{passive:true});
+render(0);
+if(window.gsap&&!reduce){gsap.registerPlugin(ScrollTrigger);
+ gsap.from('.hero .line>span',{yPercent:110,duration:1.1,ease:'power4.out',stagger:.09,delay:.1});
+ gsap.to('.hero .rv',{opacity:1,y:0,duration:1,ease:'power3.out',stagger:.08,delay:.45});
+ gsap.to('.orb',{yPercent:18,scale:1.08,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+ gsap.from('.orb',{scale:.85,opacity:0,duration:1.8,ease:'power2.out'});
+ document.querySelectorAll('section .rv').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
+ ScrollTrigger.batch('.srow',{start:'top 90%',onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:.8,ease:'power3.out',stagger:.07})});
+}
+</script>
+</body></html>
