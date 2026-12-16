@@ -36,15 +36,13 @@ nav .w{display:flex;align-items:center;justify-content:space-between;height:64px
 .btn[disabled]{opacity:.3;pointer-events:none}
 
 /* hero */
-.hero{min-height:calc(100svh - 100px);display:flex;flex-direction:column;justify-content:center;padding-block:60px 40px;position:relative}
-.hero h1{font-size:clamp(3rem,10vw,7.6rem);max-width:11ch}
+.hero{padding-block:clamp(40px,8vw,96px) clamp(32px,5vw,56px)}
+.hero h1{font-size:clamp(2.3rem,5.6vw,4.4rem);max-width:18ch}
 .hero h1 .it{font-style:italic;color:var(--sea)}
-.hero p.lead{font-size:clamp(1.05rem,2vw,1.3rem);color:var(--ink2);max-width:34ch;margin:28px 0 36px}
+.hero p.lead{font-size:clamp(1.02rem,1.8vw,1.2rem);color:var(--ink2);max-width:44ch;margin:20px 0 14px}.trust{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0;font-size:.85rem;color:var(--mut)}
 .line{display:block;overflow:hidden;padding-bottom:.06em}.line>span{display:inline-block}
-.hero .meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:56px;font-size:.85rem;color:var(--mut)}
-.hero .meta b{display:block;font-family:Fraunces,serif;font-weight:400;font-size:1.6rem;color:var(--ink)}
-.orb{position:absolute;right:-8vw;top:8%;width:min(52vw,620px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#dfe9e6 0%,#c9d8d4 40%,rgba(201,216,212,0) 70%);z-index:-1;filter:blur(2px)}
-.orb2{position:absolute;left:-10vw;bottom:-6%;width:min(40vw,420px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#efe2cf 0%,rgba(239,226,207,0) 68%);z-index:-1}
+
+
 
 /* promise */
 .promise{padding-block:110px;border-top:1px solid var(--line)}
@@ -56,10 +54,10 @@ nav .w{display:flex;align-items:center;justify-content:space-between;height:64px
 .pgrid p{margin:0;color:var(--ink2);max-width:34ch}
 
 /* services */
-.services{padding-block:110px;background:var(--ink);color:#f1ece4}
+.services{padding-block:90px;background:var(--ink);color:#f1ece4}
 .services .eyebrow{color:#9a938a}
-.services h2{font-size:clamp(2.2rem,5.4vw,4.2rem);max-width:14ch}
-.slist{margin-top:56px;border-top:1px solid #333}
+.services h2{font-size:clamp(2rem,4.6vw,3.2rem)}
+.slist{margin-top:36px;border-top:1px solid #333}
 .srow{display:grid;grid-template-columns:1fr auto;gap:12px 24px;align-items:baseline;padding:26px 0;border-bottom:1px solid #333;cursor:pointer;transition:padding .35s cubic-bezier(.2,.8,.2,1)}
 .srow:hover{padding-left:12px}
 .srow h3{font-size:clamp(1.4rem,3vw,2rem)}
@@ -68,9 +66,9 @@ nav .w{display:flex;align-items:center;justify-content:space-between;height:64px
 .srow p{grid-column:1/-1;margin:0;color:#b5aea4;max-width:62ch;font-size:.95rem}
 
 /* booking */
-.book{padding-block:110px 130px}
+.book{padding-block:8px 110px}
 .book h2{font-size:clamp(2.2rem,5.4vw,4.2rem)}
-.bwrap{display:grid;grid-template-columns:1fr 340px;gap:32px;margin-top:48px;align-items:start}
+.bwrap{display:grid;grid-template-columns:1fr 340px;gap:32px;margin-top:0;align-items:start}
 @media (max-width:900px){.bwrap{grid-template-columns:1fr}}
 .panel{background:var(--card);border-radius:28px;padding:clamp(22px,4vw,40px);box-shadow:0 1px 0 rgba(0,0,0,.04),0 30px 60px -30px rgba(20,20,20,.18);min-width:0}
 .steps{display:flex;gap:8px;margin-bottom:30px}
@@ -136,7 +134,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0
 
 /* policies & footer */
 .pol{padding-block:90px;border-top:1px solid var(--line)}
-.polg{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:40px}
+.polg{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:32px}
 @media (max-width:860px){.polg{grid-template-columns:1fr 1fr}}
 @media (max-width:480px){.polg{grid-template-columns:1fr}}
 .polg h3{font-size:1.25rem;margin-bottom:8px}.polg p{margin:0;color:var(--ink2);font-size:.92rem}
@@ -156,33 +154,12 @@ footer .logo{color:#f1ece4}
 </div></nav>
 
 <header class="hero w" id="top">
-  <div class="orb" aria-hidden="true"></div><div class="orb2" aria-hidden="true"></div>
-  <p class="eyebrow rv">Grooming atelier &amp; curated boutique · Dalkey</p>
-  <h1><span class="line"><span>Health</span></span><span class="line"><span>before</span></span><span class="line"><span class="it">style.</span></span></h1>
-  <p class="lead rv">A calm, one-to-one groom built around your dog's comfort. Pick a time that suits you, right here, in under a minute.</p>
-  <div class="rv"><a class="btn" href="#book">Book a groom <span aria-hidden="true">→</span></a></div>
-  <div class="meta rv"><div><b>5.0</b>Google rating</div><div><b>1:1</b>One dog at a time</div><div><b>ICMG</b>Certified master groomer</div></div>
+  <h1><span class="line"><span>Dog grooming with heart,</span></span><span class="line"><span><span class="it">expertise</span> and care.</span></span></h1>
+  <p class="lead rv">A calm, health-first groom in Dalkey, one dog at a time. Book a time that suits you below.</p>
+  <p class="trust rv"><span>★ 5.0 on Google</span><span>One-to-one</span><span>ICMG certified master groomer</span></p>
 </header>
 
-<section class="promise"><div class="w">
-  <p class="eyebrow rv">The Pup Coature promise</p>
-  <h2 class="rv">Every coat assessed. Every dog given time.</h2>
-  <div class="pgrid">
-    <div class="rv"><h3>Calm first</h3><p>No rushing, no crowded room. Your dog is the only one on the table.</p></div>
-    <div class="rv"><h3>Coat-aware</h3><p>Times adjust to size and coat, so a doodle and a terrier never get squeezed into the same slot.</p></div>
-    <div class="rv"><h3>Kept in the loop</h3><p>A confirmation the moment you book and a reminder the day before. Change or cancel with one tap.</p></div>
-  </div>
-</div></section>
-
-<section class="services" id="services"><div class="w">
-  <p class="eyebrow rv">Services</p>
-  <h2 class="rv">From a quick refresh to the full ritual.</h2>
-  <div class="slist" id="slist"></div>
-</div></section>
-
 <section class="book" id="book"><div class="w">
-  <p class="eyebrow rv">Book online</p>
-  <h2 class="rv">Your groom, in four steps.</h2>
   <div class="bwrap">
     <div class="panel rv">
       <div class="steps" id="steps"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
@@ -196,9 +173,13 @@ footer .logo{color:#f1ece4}
   </div>
 </div></section>
 
+<section class="services" id="services"><div class="w">
+  <h2 class="rv">Services</h2>
+  <div class="slist" id="slist"></div>
+</div></section>
+
 <section class="pol" id="policies"><div class="w">
-  <p class="eyebrow rv">Before you come</p>
-  <h2 class="rv" style="font-size:clamp(2rem,4.6vw,3.4rem)">Good to know.</h2>
+  <h2 class="rv" style="font-size:clamp(2rem,4.6vw,3.2rem)">Before you come</h2>
   <div class="polg">
     <div class="rv"><h3>Arrive 5 min early</h3><p>So your dog can settle in before we start.</p></div>
     <div class="rv"><h3>Pick-up text</h3><p>We'll text you 20 minutes before the groom is finished.</p></div>
@@ -249,7 +230,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 
 function render(dir=1){const S=$('#stage');document.querySelectorAll('#steps i').forEach((e,i)=>e.classList.toggle('on',i<=st.step&&st.step<4||st.step>=4));
  let h='';
- if(st.step===0){h=`<h3>What are we booking?</h3><p class="sub">Times adjust to your dog's size and coat.</p><div class="opts">${SV.map((s,i)=>`<button class="opt ${st.sv===i?'on':''}" data-sv="${i}"><div><b>${s.n}</b><span>${s.t}</span></div><div class="r">${s.sized?'from ':''}${fm(s.m)}</div></button>`).join('')}</div>
+ if(st.step===0){h=`<h3>Book a groom</h3><p class="sub">Times adjust to your dog's size and coat.</p><div class="opts">${SV.map((s,i)=>`<button class="opt ${st.sv===i?'on':''}" data-sv="${i}"><div><b>${s.n}</b><span>${s.t}</span></div><div class="r">${s.sized?'from ':''}${fm(s.m)}</div></button>`).join('')}</div>
   <div class="nav2"><span></span><button class="btn" id="nx" ${st.sv===null?'disabled':''}>Continue</button></div>`}
  if(st.step===1){const s=SV[st.sv];h=`<h3>Tell us about your dog</h3><p class="sub">So we keep the right amount of time for them.</p>
   ${s.sized?`<div class="sizes">${SIZES.map((z,i)=>`<button class="opt ${st.size===i?'on':''}" data-sz="${i}"><b>${z[1]}</b><span>${z[2]}</span></button>`).join('')}</div><div style="height:18px"></div>`:''}
@@ -300,11 +281,9 @@ document.body.classList.remove('no-js');if(reduce||!window.gsap)document.body.cl
 addEventListener('scroll',()=>$('#nav').classList.toggle('solid',scrollY>20),{passive:true});
 render(0);
 if(window.gsap&&!reduce){gsap.registerPlugin(ScrollTrigger);
- gsap.from('.hero .line>span',{yPercent:110,duration:1.1,ease:'power4.out',stagger:.09,delay:.1});
+ gsap.from('.hero .line>span',{yPercent:105,duration:.9,ease:'power3.out',stagger:.08,delay:.05});
  gsap.to('.hero .rv',{opacity:1,y:0,duration:1,ease:'power3.out',stagger:.08,delay:.45});
- gsap.to('.orb',{yPercent:18,scale:1.08,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
- gsap.from('.orb',{scale:.85,opacity:0,duration:1.8,ease:'power2.out'});
- document.querySelectorAll('section .rv').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
+  document.querySelectorAll('section .rv').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
  ScrollTrigger.batch('.srow',{start:'top 90%',onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:.8,ease:'power3.out',stagger:.07})});
 }
 </script>
