@@ -102,7 +102,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0
 .day em{display:block;font-style:normal;font-size:.66rem;color:var(--sea)}
 .day.on{background:var(--ink);border-color:var(--ink);color:#fff}.day.on small,.day.on em{color:#cfc8bd}
 .day[disabled]{opacity:.35;pointer-events:none}
-.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
 .time{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 0;cursor:pointer;font-weight:500;transition:all .2s}
 .time.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .note{display:flex;gap:10px;align-items:flex-start;background:var(--seal);color:var(--sea);border-radius:16px;padding:12px 14px;font-size:.86rem;margin-top:18px}
@@ -196,13 +196,13 @@ footer .logo{color:#f1ece4}
 const $=s=>document.querySelector(s);
 const SIZES=[['S','Small','e.g. Shih Tzu',1],['M','Medium','e.g. Cocker',1.2],['L','Large','e.g. Labradoodle',1.45],['XL','Extra large','e.g. Bernese',1.75]];
 const SV=[
- {n:'Full Groom',t:'From Ruffled to Regal',d:'Bath, blow-dry, full styled cut, nails, ears and hygiene tidy. Velvet Coat deshedding for double coats.',m:120,sized:1},
- {n:'Mini Groom',t:'The Ultimate Glow-Up',d:'Spa bath, facial and ear cleanse, blow-dry, brush-out with light dematting, pawdicure and hygiene tidy.',m:90,sized:1},
- {n:'Wash & Dry',t:'The Après-Beach Refresh',d:'Double shampoo and condition, brush-out, ear clean and nail clip.',m:60,sized:1},
- {n:'Hand Stripping',t:'The Natural Beauty',d:'For wire coats. Pre and post-bath stripping and styling, charged by the hour.',m:60,sized:1},
- {n:'Express Styling',t:'Flawless in a Flash',d:'Revitalising brush-out, detailing and nail clip. Strictly dry, no bath.',m:20,sized:0},
+ {n:'Full Groom',pr:65,t:'From Ruffled to Regal',d:'Bath, blow-dry, full styled cut, nails, ears and hygiene tidy. Velvet Coat deshedding for double coats.',m:120,sized:1},
+ {n:'Mini Groom',pr:50,t:'The Ultimate Glow-Up',d:'Spa bath, facial and ear cleanse, blow-dry, brush-out with light dematting, pawdicure and hygiene tidy.',m:90,sized:1},
+ {n:'Wash & Dry',pr:40,t:'The Après-Beach Refresh',d:'Double shampoo and condition, brush-out, ear clean and nail clip.',m:60,sized:1},
+ {n:'Hand Stripping',pr:55,t:'The Natural Beauty',d:'For wire coats. Pre and post-bath stripping and styling, charged by the hour.',m:60,sized:1},
+ {n:'Express Styling',pr:20,t:'Flawless in a Flash',d:'Revitalising brush-out, detailing and nail clip. Strictly dry, no bath.',m:20,sized:0},
  {n:'Puppy’s First Groom',t:'A Gentle Introduction',d:'First of five short sessions over five weeks, so grooming feels normal from day one.',m:45,sized:0},
- {n:'Luxury Pawdicure',t:'Micro-appointment',d:'Nails, paw balm and a tidy. In and out.',m:15,sized:0}
+ {n:'Luxury Pawdicure',pr:15,t:'Micro-appointment',d:'Nails, paw balm and a tidy. In and out.',m:15,sized:0}
 ];
 const ADD=[['Blueberry Bliss Facial',10],['Ozone spa therapy',20],['De-matting (up to 30 min)',30]];
 const st={step:0,sv:null,size:null,add:[],dog:'',breed:'',day:null,time:null,name:'',phone:'',email:'',ok:false};
@@ -221,7 +221,7 @@ function slots(day,len){const out=new Set();const b=day.busy;const free=[];let c
  free.forEach(([s,e])=>{if(e-s<len)return;out.add(s);out.add(e-len)});return[...out].sort((a,b)=>a-b)}
 const fmtD=d=>d.toLocaleDateString('en-IE',{weekday:'long',day:'numeric',month:'long'});
 
-function sum(){const L=[];if(st.sv!==null){L.push(['Service',SV[st.sv].n+(SV[st.sv].sized&&st.size!==null?' · '+SIZES[st.size][1]:'')]);if(st.add.length)L.push(['Extras',st.add.map(i=>ADD[i][0]).join(', ')]);L.push(['Time on the table',fm(dur())])}
+function sum(){const L=[];if(st.sv!==null){L.push(['Service',SV[st.sv].n+(SV[st.sv].sized&&st.size!==null?' · '+SIZES[st.size][1]:'')]);if(st.add.length)L.push(['Extras',st.add.map(i=>ADD[i][0]).join(', ')]);L.push(['Time on the table',fm(dur())]);L.push(['Price',(SV[st.sv].sized?'from ':'')+'€'+SV[st.sv].pr+' (sample)'])}
  if(st.dog||st.breed)L.push(['Dog',[st.dog,st.breed].filter(Boolean).join(', ')]);
  if(st.day!==null&&st.time!==null)L.push(['When',fmtD(DAYS[st.day].d)+' at '+hm(st.time)]);
  $('#sumT').textContent=st.sv===null?'Nothing picked yet':SV[st.sv].n;
@@ -230,7 +230,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 
 function render(dir=1){const S=$('#stage');document.querySelectorAll('#steps i').forEach((e,i)=>e.classList.toggle('on',i<=st.step&&st.step<4||st.step>=4));
  let h='';
- if(st.step===0){h=`<h3>Book a groom</h3><p class="sub">Times adjust to your dog's size and coat.</p><div class="opts">${SV.map((s,i)=>`<button class="opt ${st.sv===i?'on':''}" data-sv="${i}"><div><b>${s.n}</b><span>${s.t}</span></div><div class="r">${s.sized?'from ':''}${fm(s.m)}</div></button>`).join('')}</div>
+ if(st.step===0){h=`<h3>Book a groom</h3><p class="sub">Times adjust to your dog's size and coat.</p><div class="opts">${SV.map((s,i)=>`<button class="opt ${st.sv===i?'on':''}" data-sv="${i}"><div><b>${s.n}</b><span>${s.t}</span></div><div class="r">${s.sized?'from ':''}€${s.pr}<br>${fm(s.m)}</div></button>`).join('')}</div>
   <div class="nav2"><span></span><button class="btn" id="nx" ${st.sv===null?'disabled':''}>Continue</button></div>`}
  if(st.step===1){const s=SV[st.sv];h=`<h3>Tell us about your dog</h3><p class="sub">So we keep the right amount of time for them.</p>
   ${s.sized?`<div class="sizes">${SIZES.map((z,i)=>`<button class="opt ${st.size===i?'on':''}" data-sz="${i}"><b>${z[1]}</b><span>${z[2]}</span></button>`).join('')}</div><div style="height:18px"></div>`:''}
@@ -241,8 +241,8 @@ function render(dir=1){const S=$('#stage');document.querySelectorAll('#steps i')
  if(st.step===2){const len=dur();const d=st.day===null?null:DAYS[st.day];const ts=d?slots(d,len):[];
   h=`<h3>Pick a day and time</h3><p class="sub">${fm(len)} for ${esc(st.dog||'your dog')}. Next two weeks.</p>
   <div class="days">${DAYS.map((x,i)=>{const n=slots(x,len).length;return`<button class="day ${st.day===i?'on':''}" data-day="${i}" ${n?'':'disabled'}><small>${x.d.toLocaleDateString('en-IE',{weekday:'short'})}</small><b>${x.d.getDate()}</b><em>${n?n+' free':'full'}</em></button>`}).join('')}</div>
-  ${d?(ts.length?`<div class="times">${ts.map(t=>`<button class="time ${st.time===t?'on':''}" data-t="${t}">${hm(t)}</button>`).join('')}</div>`:'<p class="sub">Fully booked, try another day.</p>'):'<p class="sub">Choose a day above.</p>'}
-  <div class="note">✦ <span>Slots sit right next to existing grooms, so the day runs without awkward gaps.</span></div>
+  ${d?(ts.length?`<div class="times">${ts.map(t=>`<button class="time ${st.time===t?'on':''}" data-t="${t}">${hm(t)}–${hm(t+len)}</button>`).join('')}</div>`:'<p class="sub">Fully booked, try another day.</p>'):'<p class="sub">Choose a day above.</p>'}
+  <div class="note">✦ <span>Each time shows the full block your groom needs, so it always fits. Slots sit next to existing grooms, so the day runs without awkward gaps.</span></div>
   <div class="nav2"><button class="back" id="bk">← Back</button><button class="btn" id="nx" ${st.time===null?'disabled':''}>Continue</button></div>`}
  if(st.step===3){h=`<h3>Your details</h3><p class="sub">You'll get a confirmation straight away and a reminder the day before.</p>
   <label class="f"><span>Your name</span><input id="name" value="${esc(st.name)}" autocomplete="name" placeholder="Full name"></label>
@@ -272,7 +272,7 @@ function keep(){['dog','breed','name','phone','email'].forEach(k=>{const e=$('#'
 function flash(t){let n=$('#stage .warn');if(!n){n=document.createElement('div');n.className='note warn';n.style.background='#f6e9e1';n.style.color='#8a4a2c';$('#stage .nav2').before(n)}n.textContent=t;if(window.gsap&&!reduce)gsap.fromTo(n,{x:-6},{x:0,duration:.4,ease:'elastic.out(1,.4)'})}
 
 /* services list */
-$('#slist').innerHTML=SV.map((s,i)=>`<div class="srow rv" data-go="${i}"><h3>${s.n} <em>${s.t}</em></h3><div class="dur">${s.sized?'from ':''}${fm(s.m)} →</div><p>${s.d}</p></div>`).join('');
+$('#slist').innerHTML=SV.map((s,i)=>`<div class="srow rv" data-go="${i}"><h3>${s.n} <em>${s.t}</em></h3><div class="dur">${s.sized?'from ':''}€${s.pr} · ${fm(s.m)} →</div><p>${s.d}</p></div>`).join('');
 document.querySelectorAll('[data-go]').forEach(r=>r.onclick=()=>{st.sv=+r.dataset.go;st.step=1;st.day=st.time=null;render(1);$('#book').scrollIntoView({behavior:reduce?'auto':'smooth'})});
 
 /* motion */
