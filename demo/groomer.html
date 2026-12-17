@@ -173,7 +173,8 @@ function route(){const h=(location.hash||'#home').slice(1);const v=V.includes(h)
 addEventListener('hashchange',route);route();
 const S=[['Full groom',[45,55,70]],['Bath & tidy',[30,38,48]],['Puppy intro',[25,25,25]],['Nail trim',[10,10,12]]],Z=['Small','Medium','Large'];
 const DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];const OPEN={Tue:1,Wed:1,Thu:1,Fri:1,Sat:1};
-const T=['9:00','10:00','11:30','13:00','14:30'];
+const T=['9:00','10:00','11:30','13:00','14:30'];const DUR=[[90,120,150],[60,75,90],[45,45,45],[15,15,20]];
+const rng=t=>{if(st.s===null||st.z===null)return t;const [h,m]=t.split(':').map(Number);const e=h*60+m+DUR[st.s][st.z];return t+'–'+Math.floor(e/60)+':'+String(e%60).padStart(2,'0')};
 let st={s:null,z:null,d:null,t:null};
 const days=[];for(let i=1;days.length<14&&i<30;i++){const d=new Date();d.setDate(d.getDate()+i);days.push(d)}
 const dn=d=>DN[(d.getDay()+6)%7];
@@ -182,7 +183,7 @@ function render(){
  chips($('svc'),S,'s',a=>a[0]);
  chips($('sz'),Z,'z',(a,i)=>a+(st.s!==null?` <small>€${S[st.s][1][i]}</small>`:''));
  $('dy').innerHTML='';days.slice(0,innerWidth<760?8:14).forEach((d,i)=>{const b=document.createElement('button');b.className='day'+(st.d===i?' on':'');b.innerHTML=`${dn(d)}<b>${d.getDate()}</b>`;b.disabled=!OPEN[dn(d)];b.onclick=()=>{st.d=i;st.t=null;render()};$('dy').append(b)});
- if(st.d!==null)chips($('tm'),T,'t',a=>a,i=>(st.d*2+i)%3===1);
+ if(st.d!==null)chips($('tm'),T,'t',a=>rng(a),i=>(st.d*2+i)%3===1);
  const p=st.s!==null&&st.z!==null?S[st.s][1][st.z]:null;$('pr').textContent=p?'€'+p:'';
  $('sl').textContent=st.s!==null?S[st.s][0]+(st.z!==null?' · '+Z[st.z]:''):'Choose a service';
  $('go').disabled=!(st.s!==null&&st.z!==null&&st.d!==null&&st.t!==null);
@@ -190,7 +191,7 @@ function render(){
 }
 $('nw').onchange=()=>{$('nwi').hidden=!$('nw').checked};
 $('go').onclick=()=>{const d=days[st.d];const dog=($('dn').value.trim()||'your dog').replace(/[<>&]/g,'');const nw=$('nw').checked;
- $('bk').innerHTML=`<div class="ok"><h3>${nw?'Request sent 🐾':'Booked 🐾'}</h3><p style="margin:0">${S[st.s][0]} for <b>${dog}</b>, ${dn(d)} ${d.getDate()} at ${T[st.t]}.${nw?' We\'ll call you shortly to confirm.':''}${DEP?` Deposit of €${Math.round(S[st.s][1][st.z]*DEP/100)} paid.`:''}</p><span class="sum">This is a preview, so nothing was really booked. In the live version the groomer gets a notification and you get a text the day before and the morning of.</span></div><button class="go alt" onclick="location.reload()">Try again</button>`};
+ $('bk').innerHTML=`<div class="ok"><h3>${nw?'Request sent 🐾':'Booked 🐾'}</h3><p style="margin:0">${S[st.s][0]} for <b>${dog}</b>, ${dn(d)} ${d.getDate()} at ${rng(T[st.t])}.${nw?' We\'ll call you shortly to confirm.':''}${DEP?` Deposit of €${Math.round(S[st.s][1][st.z]*DEP/100)} paid.`:''}</p><span class="sum">This is a preview, so nothing was really booked. In the live version the groomer gets a notification and you get a text the day before and the morning of.</span></div><button class="go alt" onclick="location.reload()">Try again</button>`};
 render();
 const today=[['9:00','Bella','Cockapoo · full groom','ok','Reminded'],['10:00','Luna','Cavapoo · full groom','ok','Reminded'],['11:30','Max','Shih Tzu · bath & tidy','ok','Reminded'],['13:00','Teddy','Bichon · nail trim','ok','Reminded']];
 $('today').innerHTML=today.map(r=>`<div class="row"><span class="tm">${r[0]}</span><div class="who"><b>${r[1]}</b><span>${r[2]}</span></div><span class="pill p-${r[3]}">${r[4]}</span></div>`).join('');
