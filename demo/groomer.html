@@ -165,6 +165,8 @@ const q=new URLSearchParams(location.search);
 const NM=(q.get('s')||'').trim().slice(0,60), AR=(q.get('a')||'').trim().slice(0,40);
 if(NM){document.querySelectorAll('.nm').forEach(e=>e.textContent=NM);document.title=NM+' · Booking preview'}
 if(AR)$('area').textContent='Dog grooming · '+AR;
+/* brand colour from link: ?c=1e6b8a (hex, no #) */
+const C=(q.get('c')||'').replace('#','');if(/^[0-9a-fA-F]{6}$/.test(C)){const r=document.documentElement.style;r.setProperty('--acc','#'+C);const n=parseInt(C,16),mix=v=>Math.round(v+(255-v)*.88);r.setProperty('--acc2','rgb('+mix(n>>16)+','+mix((n>>8)&255)+','+mix(n&255)+')')}
 const DEP=Math.min(100,Math.max(0,parseInt(q.get('dep'))||0)), XQ=q.get('q')==='1';
 if(XQ){$('xq').hidden=false;$('xq2').hidden=false}
 function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(()=>e.hidden=true,3800)}
