@@ -62,6 +62,7 @@ nav a:not(.logo):hover{text-decoration:underline}
 .bk div{height:100%;border-radius:8px;background:var(--blue);color:#fff;padding:7px 12px;line-height:1.25;overflow:hidden;font-size:.98rem}
 .bk b{display:block;font-weight:700}
 .bk.alt div{background:var(--ink)}
+.bk.one div{white-space:nowrap;text-overflow:ellipsis}
 .bk.one b{display:inline;margin-right:8px}
 .bk.gone{display:none}
 .ball{position:absolute;width:30px;height:30px;left:-20px;top:-15px;z-index:3;display:none}
