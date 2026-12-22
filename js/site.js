@@ -8,6 +8,7 @@ if(G&&window.ScrollTrigger)G.registerPlugin(ScrollTrigger);
 const run=$('.day-run');
 if(run&&G&&!calm&&innerHeight>=560){
   document.documentElement.classList.add('live');
+  $$('.bk [data-t]').forEach(e=>{const[x,y]=e.dataset.t.split('|');e.innerHTML='<b>'+x+'</b>'+y});
   const mom=$$('.mom li'),bk=$$('.bk'),ball=$('.ball'),hours=$('.hours'),left=$('#free'),N=mom.length;
   let cur=-1;
   const shown=(b,i)=>+b.dataset.in<=i&&!(b.dataset.out&&+b.dataset.out<=i);
