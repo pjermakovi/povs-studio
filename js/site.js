@@ -48,12 +48,7 @@ if(f){
   const paint=()=>{
     const s=f.s.value.trim(),a=f.a.value.trim(),c=f.c.value;full.href=link();
     wa.href='https://wa.me/37065814219?text='+encodeURIComponent("Hi Povilas! I tried the booking preview"+(s?" for "+s:"")+(a?" in "+a:"")+". Can you make me a proper one?\n"+location.origin+link());
-    try{const d=fr.contentDocument;if(!d||!d.querySelector('.nm'))return;
-      d.querySelectorAll('.nm').forEach(e=>e.textContent=s||(e.tagName==='H1'?'Your Salon':'your salon'));
-      d.getElementById('area').textContent='Dog grooming'+(a?' in '+a:'');
-      const r=d.documentElement.style,n=parseInt(c,16),m=v=>Math.round(v+(255-v)*.88);
-      r.setProperty('--acc','#'+c);r.setProperty('--acc2','rgb('+m(n>>16)+','+m(n>>8&255)+','+m(n&255)+')');
-    }catch(e){}
+    try{const v=fr.contentWindow;if(v&&v.setShop)v.setShop({s,a,c})}catch(e){}
   };
   fr.addEventListener('load',()=>{try{const d=fr.contentDocument,e=d.createElement('style');e.textContent='*{scrollbar-width:none!important}';d.head.append(e)}catch(e){}paint()});f.addEventListener('input',paint);f.addEventListener('submit',e=>{e.preventDefault();location.href=link()});
   const load=()=>{if(!fr.src)fr.src=fr.dataset.src};
