@@ -11,7 +11,7 @@ with sync_playwright() as p:
     fr=g.frame_locator("#try-frame");print("frame:",fr.locator(".nm").first.inner_text(),fr.locator("html").get_attribute("style"))
     g.locator("#try-frame").scroll_into_view_if_needed();g.wait_for_timeout(500);g.screenshot(path="/tmp/t1.png")
     # demo booking inside frame
-    fr.locator("[data-z='1']").click();fr.locator("#go").click();fr.locator("[data-s='0']").click();fr.locator("#go").click();print("demo step:",fr.locator("h1").inner_text())
+    fr.locator("[data-s='1']").click();fr.locator("[data-z='1']").click();fr.locator("[data-t]").first.click();print("demo button:",fr.locator("#go").inner_text())
     g.locator("#t3").scroll_into_view_if_needed();g.locator("#t3").click();g.wait_for_timeout(900);g.evaluate("document.querySelector('#t3').scrollIntoView({block:'start',behavior:'instant'})");g.wait_for_timeout(400);g.screenshot(path="/tmp/t2.png")
     g.goto("http://127.0.0.1:8123"+"/#try");g.wait_for_timeout(1200);print("anchor top",g.evaluate("document.querySelector('#try').getBoundingClientRect().top"),g.er)
     g=ctx(viewport={"width":390,"height":800},java_script_enabled=False);g.goto("http://127.0.0.1:8123/");g.screenshot(path="/tmp/t3f.png",full_page=True)
