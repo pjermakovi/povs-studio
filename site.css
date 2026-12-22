@@ -265,3 +265,7 @@ footer .wrap span{margin-right:auto}
 .pv h2{font-size:clamp(1.35rem,2.1vw,1.8rem);line-height:1.15}
 .pv p{max-width:62ch}.pv p+p{margin-top:14px}
 @media(max-width:860px){.pv>div{grid-template-columns:1fr}}
+.msgs{margin:44px 0 0;max-width:552px}
+.msgs img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 18px 40px -18px rgba(34,17,54,.45)}
+.msgs figcaption{margin-top:12px;font:500 .95rem/1.4 Figtree,sans-serif;color:var(--mut)}
+@media(min-width:1000px){.saying .wrap:has(.msgs){display:grid;grid-template-columns:1fr minmax(0,552px);gap:48px;align-items:center}.saying .msgs{margin:0}}

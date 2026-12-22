@@ -37,7 +37,7 @@ SAL=[
   quote="Thank you, it was so nice how quickly and efficiently everything got done.",by="Greta, owner",shot="purpi-booking",ph="purpi-phone"),
  dict(k="fetching",name="Fetching Dog Grooming",where="Wexford, Ireland",b="#26121f",f="#fff",a="#ff8fc4",ab="#26121f",url="https://www.fetchingdoggrooming.com",dom="fetchingdoggrooming.com",
   short="Edie grooms on Saturdays only, so every slot counts. Clients choose the service, the dog's size and any spa extras, and only see the Saturdays that still have room.",
-  quote="Thank you for being so helpful and clear, this was the best investment for my business in years!",by="Edie, owner",shot="fetching-booking",ph="fetching-phone"),
+  quote="I can’t tell you how much this has made my life easier! Thank you so much",by="Edie, owner",shot="fetching-booking",ph="fetching-phone"),
  dict(k="per-visa-uodega",name="Per Visą Uodegą",where="Vilnius, Lithuania",b="#fbe3b4",f="#17213a",a="#17213a",ab="#fff",url="https://pervisauodega.lt",dom="pervisauodega.lt",
   short="Eglė's grooming studio. Prices sorted by breed, twelve common questions already answered, and a button on every service that opens her Salonradar calendar.",
   quote="",by="",shot="pvu-home",ph="pvu-phone"),
@@ -133,7 +133,8 @@ CASE={
  row("Only Saturdays, and only free ones",["The calendar doesn't show a wall of greyed-out weekdays. It shows the next Saturdays with room, and that's it."],D("fetching-booking","Fetching Dog Grooming booking form with the next free Saturdays"),flip=True),
  row("Her prices, changed by her",["Edie can change a price, add a service or close a day from her phone. The website updates straight away."],phone("admin-prices","Prices and services screen on a phone","",600,1231),ph=True),
  row("Pink, because the salon is",["There's a neon “So Fetch” sign on Edie's wall. The website borrows it, along with the pink and her own photos, so it looks like the place you're about to walk into."],D("fetching-services","Services with photos of dogs under the neon sign"),flip=True)],
- quote=("Thank you for being so helpful and clear, this was the best investment for my business in years!","Edie, owner of Fetching Dog Grooming")),
+ quote=("Thank you for being so helpful and clear, this was the best investment for my business in years!","Edie, owner of Fetching Dog Grooming"),
+ msgs=f'<figure class="msgs">{img("edie-messages",1104,236,"WhatsApp messages from Edie: You’re a superstar. I can’t tell you how much this has made my life easier! Thank you so much. I really love the website so much it is the beginning of something amazing!")}<figcaption>Edie on WhatsApp, 22 December</figcaption></figure>'),
 "per-visa-uodega":dict(lead="Eglė worked in three other salons before opening her own. The website is warm, simple and easy to find your way around, like a small studio should be.",
  facts=[("Where","Vilnius, Lithuania"),("Made","Website, price list, common questions"),("Language","Lithuanian"),("Live at","pervisauodega.lt")],
  rows=[row("Prices you can find in five seconds",["Everything is grouped by breed: shepherds, bichons, poodles, terriers. Find your dog, see the number."],f'<div class="screen">{img("pvu-prices",1280,750,"Price list grouped by breed")}</div>'),
@@ -146,7 +147,7 @@ CASE={
 for i,s in enumerate(SAL):
     c=CASE[s["k"]]; n=SAL[(i+1)%4]
     fx="".join(f"<div><dt>{a}</dt><dd>{f'<a href={s[chr(117)+chr(114)+chr(108)]} target=_blank rel=noopener>{b}</a>' if a=='Live at' else b}</dd></div>" for a,b in c["facts"])
-    q=f'<section class="saying pad"><div class="wrap"><blockquote>“{c["quote"][0]}”<cite>{c["quote"][1]}</cite></blockquote></div></section>' if c["quote"] else ""
+    q=f'<section class="saying pad"><div class="wrap"><blockquote>“{c["quote"][0]}”<cite>{c["quote"][1]}</cite></blockquote>{c.get("msgs","")}</div></section>' if c["quote"] else ""
     body=f'''<header class="case-top fur" style="--b:{s['b']};--f:{s['f']};--a:{s['a']};--ab:{s['ab']}">{nav()}<div class="wrap case-h"><div><h1>{s['name']}</h1><p class="lead">{c['lead']}</p><a class="btn" href="{s['url']}" target="_blank" rel="noopener">Open the site</a></div><dl class="facts">{fx}</dl></div></header>
 <main><section class="pad has-paws">{paws(i+40,34,op=".11",turns=5)}<div class="wrap rows">{"".join(c['rows'])}</div></section>{q}
 <section class="end pad has-paws">{paws(60,14,op=".28",col="#8a63e6",turns=1)}<div class="wrap"><h2>Want to see yours?</h2><p class="lead">Type in your salon's name and try the booking page with it.</p><div class="btns"><a class="btn" href="/#try">See it with your name</a><a class="btn line" href="/work/{n['k']}">Next: {n['name']}</a></div></div></section></main>{FOOT}'''
