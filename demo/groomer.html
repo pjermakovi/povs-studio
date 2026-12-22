@@ -90,11 +90,11 @@ footer a{color:var(--acc)}
     <span class="lab" id="area">Dog grooming</span>
     <h1 class="nm">Your Salon</h1>
     <p>Friendly, careful grooming for dogs of every size. Pick a time that suits you online, any time of day, and get a reminder before your appointment.</p>
-    <div class="badges"><span class="badge">Book 24/7</span><span class="badge">Text reminders</span><span class="badge">Cancel with one tap</span></div>
+    <div class="badges"><span class="badge">Book 24/7</span><span class="badge">Email reminders</span><span class="badge">Cancel with one tap</span></div>
   </header>
   <div class="split" style="margin-block:6px 22px">
     <a class="pick" href="#book"><h3>Book a groom</h3><span>Choose a service, a day and a time. Takes under a minute, no calls needed.</span></a>
-    <a class="pick" href="#book"><h3>New dog?</h3><span>Tell us about your dog when you book. For new dogs, we call you before confirming.</span></a>
+    <a class="pick" href="#book"><h3>New dog?</h3><span>Tell us about your dog when you book. For new dogs, we ring you before the first visit.</span></a>
   </div>
   <div class="grid">
     <div class="card"><div class="lab">Good to know</div><div class="feat">
@@ -119,7 +119,7 @@ footer a{color:var(--acc)}
       <input id="xq2" hidden placeholder="Any health or behaviour issues?">
       <textarea id="nt" rows="2" placeholder="Anything we should know? (nervous with dryers, older dog, matting…)"></textarea>
       <label class="tick"><input type="checkbox" id="nw"><span>This is my dog's first visit here</span></label>
-      <div class="new" id="nwi" hidden>No problem! We'll give you a quick call before confirming, to get to know your dog.</div>
+      <div class="new" id="nwi" hidden>No problem! We'll give you a quick call before the visit, to get to know your dog.</div>
       <div class="sum"><span id="sl">Choose a service</span><b id="pr"></b></div>
       <div class="new" id="dep" hidden></div>
       <button class="go" id="go" disabled>Book appointment</button>
@@ -127,10 +127,10 @@ footer a{color:var(--acc)}
     <div class="side">
       <div class="card"><div class="lab">What your client gets</div>
         <div class="phone">
-          <div class="sms"><span class="t">Day before · 6pm</span>Hi Sarah, just a reminder that Luna's groom at <span class="nm">your salon</span> is tomorrow at 10:00 🐾 Can't make it? Tap to cancel: <u>link</u></div>
-          <div class="sms"><span class="t">Morning of · 8am</span>See you at 10:00 today!</div>
+          <div class="sms"><span class="t">Email, straight after booking</span>Luna is booked in for a full groom, Thursday at 10:00. Need to cancel? <u>Tap here</u></div>
+          <div class="sms"><span class="t">Email, the day before</span>Hi Sarah, just a reminder that Luna's groom at <span class="nm">your salon</span> is tomorrow at 10:00 🐾 Can't make it? Tap to cancel: <u>link</u></div>
         </div>
-        <span class="sum">Fewer no-shows, and nobody has to ring you to check their time.</span>
+        <span class="sum">Fewer no-shows, and nobody has to ring you to check their time. Text messages can be added too, if you want them.</span>
       </div>
     </div>
   </div>
@@ -141,11 +141,11 @@ footer a{color:var(--acc)}
   <div class="stats">
     <div class="stat"><b>4</b><span>dogs today</span></div>
     <div class="stat"><b>17</b><span>this week</span></div>
-    <div class="stat"><b id="s3">1</b><span>to call</span></div>
+    <div class="stat"><b id="s3">1</b><span>new dog</span></div>
   </div>
   <div class="alert" id="cx" style="margin-top:16px">
-    <div><b>New dog: Rosie (Westie), Friday 13:00</b><br><span class="sum" style="display:inline">Owner's note: "a bit nervous with dryers". Give a quick call, then confirm.</span></div>
-    <button class="go" id="conf">Called, confirm booking</button>
+    <div><b>New dog: Rosie (Westie), Friday 13:00</b><br><span class="sum" style="display:inline">Owner's note: "a bit nervous with dryers". Worth a quick call before the visit.</span></div>
+    <button class="go" id="conf">Call the owner</button>
   </div>
   <div class="grid" style="margin-top:16px">
     <div class="card"><div class="lab">Today</div><div id="today"></div></div>
@@ -194,10 +194,10 @@ function render(){
 }
 $('nw').onchange=()=>{$('nwi').hidden=!$('nw').checked};
 $('go').onclick=()=>{const d=days[st.d];const dog=($('dn').value.trim()||'your dog').replace(/[<>&]/g,'');const nw=$('nw').checked;
- $('bk').innerHTML=`<div class="ok"><h3>${nw?'Request sent 🐾':'Booked 🐾'}</h3><p style="margin:0">${S[st.s][0]} for <b>${dog}</b>, ${dn(d)} ${d.getDate()} at ${rng(T[st.t])}.${nw?' We\'ll call you shortly to confirm.':''}${DEP?` Deposit of €${Math.round(S[st.s][1][st.z]*DEP/100)} paid.`:''}</p><span class="sum">This is a preview, so nothing was really booked. In the live version the groomer gets a notification and you get a text the day before and the morning of.</span></div><button class="go alt" onclick="location.reload()">Try again</button>`};
+ $('bk').innerHTML=`<div class="ok"><h3>${nw?'Booked 🐾':'Booked 🐾'}</h3><p style="margin:0">${S[st.s][0]} for <b>${dog}</b>, ${dn(d)} ${d.getDate()} at ${rng(T[st.t])}.${nw?' We\'ll ring you before the first visit.':''}${DEP?` Deposit of €${Math.round(S[st.s][1][st.z]*DEP/100)} paid.`:''}</p><span class="sum">This is a preview, so nothing was really booked. In the live version the groomer gets a notification and the client gets an email now and another the day before.</span></div><button class="go alt" onclick="location.reload()">Try again</button>`};
 render();
 const today=[['9:00','Bella','Cockapoo · full groom','ok','Reminded'],['10:00','Luna','Cavapoo · full groom','ok','Reminded'],['11:30','Max','Shih Tzu · bath & tidy','ok','Reminded'],['13:00','Teddy','Bichon · nail trim','ok','Reminded']];
 $('today').innerHTML=today.map(r=>`<div class="row"><span class="tm">${r[0]}</span><div class="who"><b>${r[1]}</b><span>${r[2]}</span></div><span class="pill p-${r[3]}">${r[4]}</span></div>`).join('');
-$('conf').onclick=()=>{$('cx').innerHTML='<div><b>Rosie is booked for Friday 13:00 ✓</b><br><span class="sum" style="display:inline">Her owner got a confirmation text, and the reminders are set.</span></div>';$('cx').style.background='var(--okbg)';$('s3').textContent='0';toast('Booking confirmed, owner notified')};
+$('conf').onclick=()=>toast('On your phone this rings the owner straight away');
 </script>
 </body></html>

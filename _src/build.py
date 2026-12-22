@@ -88,6 +88,7 @@ FAQ=[("My dogs all take different lengths of time. Does that work?","Yes, that's
 ("Do I need a website already?","No. The booking page works on its own, and you can link it from Facebook, Instagram, Google or a WhatsApp message. If you do have a website, I add the booking to it."),
 ("Do my clients have to download an app?","No. It opens like any web page. They pick a time and get an email with the details and a link to cancel."),
 ("Is there really no monthly fee?","Really. You pay me once. The only yearly cost is your own web address if you want one, around €15. Extras like text messages or an AI receptionist do cost something to run. That's paid to the company behind them, and only if you want them."),
+("What happens after I pay?","Your page goes live and I keep it running. Hosting is included, so there's no bill for that. If something ever breaks, message me and I fix it for free."),
 ("What if I need something changed later?","Message me on WhatsApp. Small changes are free and there's no time limit on that.")]
 faq="".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q,a in FAQ)
 
