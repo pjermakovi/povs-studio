@@ -54,7 +54,7 @@ if(f){
       r.setProperty('--acc','#'+c);r.setProperty('--acc2','rgb('+m(n>>16)+','+m(n>>8&255)+','+m(n&255)+')');
     }catch(e){}
   };
-  fr.addEventListener('load',paint);f.addEventListener('input',paint);f.addEventListener('submit',e=>{e.preventDefault();location.href=link()});
+  fr.addEventListener('load',()=>{try{const d=fr.contentDocument,e=d.createElement('style');e.textContent='*{scrollbar-width:none!important}';d.head.append(e)}catch(e){}paint()});f.addEventListener('input',paint);f.addEventListener('submit',e=>{e.preventDefault();location.href=link()});
   const load=()=>{if(!fr.src)fr.src=fr.dataset.src};
   if('IntersectionObserver'in window){const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){load();o.disconnect()}},{rootMargin:'900px'});o.observe(fr)}else load();
   paint();
