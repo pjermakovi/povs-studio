@@ -254,3 +254,9 @@ footer .wrap span{margin-right:auto}
 @media(max-width:460px){.steps{grid-template-columns:1fr}.btns .btn{flex:1 1 100%}nav{gap:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 @media(max-width:860px){.annoy .chat{aspect-ratio:auto;min-height:330px}}
+.opt{margin-top:18px;max-width:46ch}
+.after{margin-top:clamp(36px,5vw,64px);padding-top:28px;border-top:2px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:20px clamp(20px,3vw,44px)}
+.after ul{display:grid;grid-template-columns:1fr 1fr;gap:16px clamp(20px,3vw,44px)}
+.after li{padding-left:34px;position:relative;line-height:1.45}
+.after li:before{content:"";position:absolute;left:0;top:.15em;width:20px;height:20px;background:var(--blue);-webkit-mask:url(/img/paw.svg) center/contain no-repeat;mask:url(/img/paw.svg) center/contain no-repeat}
+@media(max-width:860px){.after,.after ul{grid-template-columns:1fr}}
