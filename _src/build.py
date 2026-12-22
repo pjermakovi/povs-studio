@@ -3,11 +3,11 @@ OUT="/tmp/pst/"
 BALL='<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#dcf14a"/><path d="M4.5 5c5.500 5.500 5.500 16.500 0 22M27.500 5c-5.500 5.500-5.500 16.500 0 22" fill="none" stroke="#fff" stroke-width="2.600"/></svg>'
 WA="https://wa.me/37065814219?text=Hi%20Povilas!%20I%27d%20like%20a%20free%20preview%20for%20my%20salon"
 def page(path,title,desc,body,og,js=True):
-    url="https://povsstudio.com/"+path
+    url="https://www.povsstudio.com/"+path
     s=f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Pov's Studio"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:image" content="https://povsstudio.com/img/{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Pov's Studio"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:image" content="https://www.povsstudio.com/img/{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1e46d2"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/gabarito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/site.css">
 <script src="/js/gsap.min.js" defer></script><script src="/js/ScrollTrigger.min.js" defer></script><script src="/js/site.js" defer></script></head><body>
