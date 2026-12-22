@@ -1,181 +1,27 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}img{max-width:100%}</style><title>Pov's Studio</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Websites with online booking for dog groomers. Free preview first, pay only when you're happy.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap">
-<style>
-:root{--bg:#faf7f2;--card:#fff;--fg:#1d1a17;--mut:#6b625a;--line:#e8e1d7;--acc:#6b3fd1;--acc2:#efe7ff;--ok:#1f7a4d}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14120f;--card:#1e1b17;--fg:#f3eee7;--mut:#a89e93;--line:#2e2a24;--acc:#a98bff;--acc2:#2a2140;--ok:#5cc28e;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#14120f;--card:#1e1b17;--fg:#f3eee7;--mut:#a89e93;--line:#2e2a24;--acc:#a98bff;--acc2:#2a2140;--ok:#5cc28e;color-scheme:dark}
-body{background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.w{max-width:1040px;margin:0 auto}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15;text-wrap:balance;margin:0}
-h1{font-size:clamp(2.1rem,5.5vw,3.6rem)}h2{font-size:clamp(1.6rem,3.5vw,2.3rem)}h3{font-size:1.2rem}
-p{margin:0}a{color:inherit}
-nav{display:flex;justify-content:space-between;align-items:center;padding-block:20px}
-.logo{font-family:Fraunces,serif;font-weight:600;font-size:1.25rem;text-decoration:none}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--fg);color:var(--bg);padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:600}
-.btn.alt{background:transparent;color:var(--fg);border:1px solid var(--line)}
-.hero{padding-block:48px 64px;display:grid;gap:22px;max-width:760px}
-.lab{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);font-weight:600}
-.lead{font-size:1.15rem;color:var(--mut);max-width:60ch}
-.row{display:flex;gap:12px;flex-wrap:wrap}
-section{padding-block:56px;border-top:1px solid var(--line);display:grid;gap:28px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
-.card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
-.card .b{padding:18px 20px 22px;display:grid;gap:8px}
-.tag{font-size:.8rem;color:var(--mut)}
-.card a.l{color:var(--acc);font-weight:600;text-decoration:none;font-size:.95rem}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;counter-reset:s}
-.step{border-left:2px solid var(--acc);padding:4px 0 4px 16px;display:grid;gap:6px}
-.step b{font-family:Fraunces,serif;font-size:1.1rem}
-.step p,.mut{color:var(--mut)}
-.price{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;gap:12px}
-.price .n{font-family:Fraunces,serif;font-size:2rem}
-.price ul{margin:0;padding-left:18px;color:var(--mut)}
-.price.hl{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2)}
-.addons{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.ad{background:var(--acc2);border-radius:14px;padding:16px 18px;display:grid;gap:4px}
-.ad b{font-weight:600}.ad span{color:var(--mut);font-size:.93rem}
-.about{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:680px}
-footer{padding-block:40px;color:var(--mut);font-size:.9rem;border-top:1px solid var(--line)}
-.contact{background:var(--fg);color:var(--bg);border-radius:22px;padding:36px 28px;display:grid;gap:16px}
-.contact .btn{background:var(--bg);color:var(--fg)}
-.contact .btn.alt{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 35%,transparent)}
-.contact p{opacity:.8}
-
-.bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(60% 50% at 0% 20%,color-mix(in srgb,var(--acc) 12%,transparent),transparent 70%),radial-gradient(50% 45% at 100% 75%,color-mix(in srgb,var(--acc) 10%,transparent),transparent 70%)}
-.bgfx i{position:absolute;width:var(--s);height:var(--s);color:var(--acc);opacity:.09;animation:drift var(--d) ease-in-out infinite alternate}
-.bgfx svg{width:100%;height:100%;display:block}
-@keyframes drift{from{transform:translateY(0) rotate(var(--r))}to{transform:translateY(-38px) rotate(calc(var(--r) + 18deg))}}
-@media (prefers-reduced-motion:reduce){.bgfx i{animation:none}}
-body{background:var(--bg)}
-.w{position:relative}
-.hero{max-width:none;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:center;gap:40px}
-.hero .txt{display:grid;gap:22px}
-.ph{position:relative;justify-self:end;width:100%;max-width:340px}
-.ph img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:24px;border:1px solid var(--line);box-shadow:0 20px 50px -20px color-mix(in srgb,var(--acc) 45%,transparent)}
-.chip{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:.85rem;display:grid;gap:2px;box-shadow:0 10px 30px -12px rgba(0,0,0,.35)}
-.chip b{font-family:Fraunces,serif;font-size:1.05rem}
-.chip.a{left:-28px;bottom:36px}.chip.b{right:-18px;top:28px}
-.stats{display:flex;gap:28px;flex-wrap:wrap;color:var(--mut);font-size:.92rem}
-.stats b{display:block;font-family:Fraunces,serif;font-size:1.5rem;color:var(--fg)}
-.live{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;color:var(--ok);font-weight:600}
-.live:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
-.about2{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:36px;align-items:start}
-.about2 img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;border:1px solid var(--line)}
-.about2 .t{display:grid;gap:14px;max-width:62ch}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:6px}
-.facts div{background:var(--acc2);border-radius:14px;padding:12px 14px;font-size:.92rem}
-@media(max-width:760px){.hero{grid-template-columns:1fr}.ph{justify-self:center;max-width:230px}.chip.a{left:-8px}.chip.b{right:-8px}.about2{grid-template-columns:1fr}.about2 img{max-width:280px}}
-</style>
-
-</head><body><div class="bgfx" aria-hidden="true"><i style="left:4.9%;top:15.9%;--s:29px;--d:10s;--r:22deg"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 2l6 24 24 6-24 6-6 24-6-24-24-6 24-6z"/></svg></i><i style="left:92.9%;top:35.6%;--s:29px;--d:17s;--r:-17deg"><svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="14" cy="26" rx="6" ry="8"/><ellipse cx="26" cy="16" rx="6" ry="8"/><ellipse cx="40" cy="16" rx="6" ry="8"/><ellipse cx="52" cy="26" rx="6" ry="8"/></svg></i><i style="left:1.4%;top:41.9%;--s:30px;--d:12s;--r:-25deg"><svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="14" cy="26" rx="6" ry="8"/><ellipse cx="26" cy="16" rx="6" ry="8"/><ellipse cx="40" cy="16" rx="6" ry="8"/><ellipse cx="52" cy="26" rx="6" ry="8"/></svg></i><i style="left:93.1%;top:7.4%;--s:33px;--d:12s;--r:10deg"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 2l6 24 24 6-24 6-6 24-6-24-24-6 24-6z"/></svg></i><i style="left:8.5%;top:89.2%;--s:51px;--d:9s;--r:-16deg"><svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="14" cy="26" rx="6" ry="8"/><ellipse cx="26" cy="16" rx="6" ry="8"/><ellipse cx="40" cy="16" rx="6" ry="8"/><ellipse cx="52" cy="26" rx="6" ry="8"/></svg></i><i style="left:87.5%;top:81.0%;--s:44px;--d:15s;--r:-21deg"><svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="14" cy="26" rx="6" ry="8"/><ellipse cx="26" cy="16" rx="6" ry="8"/><ellipse cx="40" cy="16" rx="6" ry="8"/><ellipse cx="52" cy="26" rx="6" ry="8"/></svg></i><i style="left:7.5%;top:54.5%;--s:37px;--d:10s;--r:7deg"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 2l6 24 24 6-24 6-6 24-6-24-24-6 24-6z"/></svg></i><i style="left:93.3%;top:19.3%;--s:32px;--d:17s;--r:15deg"><svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="14" cy="26" rx="6" ry="8"/><ellipse cx="26" cy="16" rx="6" ry="8"/><ellipse cx="40" cy="16" rx="6" ry="8"/><ellipse cx="52" cy="26" rx="6" ry="8"/></svg></i><i style="left:1.8%;top:7.5%;--s:39px;--d:16s;--r:13deg"><svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="14" cy="26" rx="6" ry="8"/><ellipse cx="26" cy="16" rx="6" ry="8"/><ellipse cx="40" cy="16" rx="6" ry="8"/><ellipse cx="52" cy="26" rx="6" ry="8"/></svg></i><i style="left:92.8%;top:73.5%;--s:55px;--d:16s;--r:-7deg"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 2l6 24 24 6-24 6-6 24-6-24-24-6 24-6z"/></svg></i><i style="left:4.6%;top:75.1%;--s:41px;--d:10s;--r:6deg"><svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="14" cy="26" rx="6" ry="8"/><ellipse cx="26" cy="16" rx="6" ry="8"/><ellipse cx="40" cy="16" rx="6" ry="8"/><ellipse cx="52" cy="26" rx="6" ry="8"/></svg></i><i style="left:90.3%;top:47.6%;--s:47px;--d:16s;--r:-12deg"><svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="14" cy="26" rx="6" ry="8"/><ellipse cx="26" cy="16" rx="6" ry="8"/><ellipse cx="40" cy="16" rx="6" ry="8"/><ellipse cx="52" cy="26" rx="6" ry="8"/></svg></i><i style="left:8.3%;top:8.7%;--s:58px;--d:15s;--r:-20deg"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 2l6 24 24 6-24 6-6 24-6-24-24-6 24-6z"/></svg></i><i style="left:95.3%;top:16.0%;--s:57px;--d:15s;--r:-28deg"><svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="14" cy="26" rx="6" ry="8"/><ellipse cx="26" cy="16" rx="6" ry="8"/><ellipse cx="40" cy="16" rx="6" ry="8"/><ellipse cx="52" cy="26" rx="6" ry="8"/></svg></i><i style="left:12.5%;top:9.1%;--s:46px;--d:14s;--r:14deg"><svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="14" cy="26" rx="6" ry="8"/><ellipse cx="26" cy="16" rx="6" ry="8"/><ellipse cx="40" cy="16" rx="6" ry="8"/><ellipse cx="52" cy="26" rx="6" ry="8"/></svg></i><i style="left:90.9%;top:47.7%;--s:55px;--d:10s;--r:23deg"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 2l6 24 24 6-24 6-6 24-6-24-24-6 24-6z"/></svg></i><i style="left:2.1%;top:26.8%;--s:30px;--d:9s;--r:16deg"><svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="14" cy="26" rx="6" ry="8"/><ellipse cx="26" cy="16" rx="6" ry="8"/><ellipse cx="40" cy="16" rx="6" ry="8"/><ellipse cx="52" cy="26" rx="6" ry="8"/></svg></i><i style="left:94.7%;top:61.5%;--s:54px;--d:13s;--r:15deg"><svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="14" cy="26" rx="6" ry="8"/><ellipse cx="26" cy="16" rx="6" ry="8"/><ellipse cx="40" cy="16" rx="6" ry="8"/><ellipse cx="52" cy="26" rx="6" ry="8"/></svg></i></div><div class="w">
-<nav><a class="logo" href="#">Pov's Studio</a><a class="btn alt" href="#contact">Get a free preview</a></nav>
-
-<header class="hero">
-  <div class="txt">
-  <span class="lab">Websites & booking for dog groomers</span>
-  <h1>Fewer calls mid-groom. More bookings while you sleep.</h1>
-  <p class="lead">I build simple, beautiful websites with online booking for dog grooming salons in Ireland, the UK and Lithuania. You see a free preview first and only pay once you're happy with it.</p>
-  <div class="row"><a class="btn" href="#contact">Get my free preview</a><a class="btn alt" href="#work">See my work</a></div>
-  <div class="stats"><span><b>4</b>grooming sites live</span><span><b>2</b>countries</span><span><b>€0</b>upfront</span></div>
-  </div>
-  <div class="ph"><img src="me-hero.webp" alt="Povilas, founder of Pov's Studio" width="512" height="640">
-    <div class="chip b"><b>Povilas</b><span class="mut">builds every site himself</span></div>
-    <div class="chip a"><span class="live">Usually replies within a few hours</span></div>
-  </div>
-</header>
-
-<section id="work">
-  <div style="display:grid;gap:8px"><span class="lab">Work</span><h2>Recent grooming sites</h2><p class="mut">Every site below is live. Click through, book a test slot, check it on your phone.</p></div>
-  <div class="grid">
-    <article class="card"><img src="fetch.webp" alt="Fetching Dog Grooming website with booking form" loading="lazy"><div class="b"><span class="tag">Wexford, Ireland · <span class="live">Live</span></span><h3>Fetching Dog Grooming</h3><p class="mut">Online booking by service and dog size, spa add-ons with live prices, and a price list the owner can update herself.</p><a class="l" href="https://www.fetchingdoggrooming.com" target="_blank" rel="noopener">View site →</a></div></article>
-    <article class="card"><img src="purpi.webp" alt="PURPI grooming salon website with booking" loading="lazy"><div class="b"><span class="tag">Vilnius, Lithuania</span><h3>PURPI</h3><p class="mut">Two groomers, one calendar. Clients pick the breed, the groomer and a time, and the slot is confirmed straight away.</p><a class="l" href="https://purpigrooming.com" target="_blank" rel="noopener">View site →</a></div></article>
-    <article class="card"><img src="pvu.webp" alt="Per Visą Uodegą grooming studio website" loading="lazy"><div class="b"><span class="tag">Vilnius, Lithuania</span><h3>Per Visą Uodegą</h3><p class="mut">A warm, friendly studio site with services, a full price list, FAQ and a "book a time" button on every page.</p><a class="l" href="https://pervisauodega.lt" target="_blank" rel="noopener">View site →</a></div></article>
-    <article class="card"><img src="tt.webp" alt="Trys Taškiukai grooming salon website" loading="lazy"><div class="b"><span class="tag">Avižieniai, Vilnius · salon since 2018</span><h3>Trys Taškiukai</h3><p class="mut">Dog and cat grooming salon with SPA treatments. Services, price list, gallery, reviews and a booking button, linked to their Instagram, Facebook and TikTok.</p><a class="l" href="https://trystaskiukai.lt" target="_blank" rel="noopener">View site →</a></div></article>
-  </div>
-</section>
-
-<section>
-  <div style="display:grid;gap:8px"><span class="lab">Kind words</span><h2>What groomers say</h2></div>
-  <div class="grid">
-    <blockquote class="price" style="margin:0"><p style="font-family:Fraunces,serif;font-size:1.2rem">“Thank you for being so helpful and clear, this was the best investment for my business in years!”</p><span class="tag">Edie, Fetching Dog Grooming, Wexford</span></blockquote>
-    <blockquote class="price" style="margin:0"><p style="font-family:Fraunces,serif;font-size:1.2rem">“Thank you, it was so nice how quickly and efficiently everything got done. Happy to write a proper recommendation any time :)”</p><span class="tag">Greta, PURPI, Vilnius</span></blockquote>
-  </div>
-</section>
-
-<section>
-  <div style="display:grid;gap:8px"><span class="lab">How it works</span><h2>No risk, no upfront payment</h2></div>
-  <div class="steps">
-    <div class="step"><b>1. Free preview</b><p>I make a preview with your own photos, services and prices. Takes me a couple of days.</p></div>
-    <div class="step"><b>2. Your changes</b><p>Tell me what to change on WhatsApp. Colours, text, photos, anything.</p></div>
-    <div class="step"><b>3. Pay when happy</b><p>Only once you love it does it go live on your own domain.</p></div>
-    <div class="step"><b>4. Changes forever</b><p>Need new prices or photos later? Message me, it's free. Or edit it yourself.</p></div>
-  </div>
-</section>
-
-<section>
-  <div style="display:grid;gap:8px"><span class="lab">Pricing</span><h2>Simple, one-off price</h2></div>
-  <div class="grid">
-    <div class="price hl"><span class="lab">Website</span><span class="n">from €650</span><p class="mut">One-off. No monthly fee for the site.</p><ul><li>Online booking with your services, sizes and prices</li><li>Your photos, price list, FAQ, map</li><li>Works perfectly on phones</li><li>Free changes, no time limit</li></ul></div>
-    <div class="price"><span class="lab">Automations (optional)</span><span class="n">from €40/mo</span><p class="mut">Small monthly fee, as text messages and tools cost per month.</p><ul><li>Pick any of the add-ons below</li><li>Set up and looked after by me</li><li>Cancel any time</li></ul></div>
-  </div>
-  <div style="display:grid;gap:22px">
-    <div style="display:grid;gap:10px"><h3>Never miss a client</h3><div class="addons">
-      <div class="ad"><b>Missed-call text back</b><span>Can't answer mid-groom? The caller gets a text with your booking link within seconds.</span></div>
-      <div class="ad"><b>24/7 AI receptionist</b><span>Answers prices, free slots and “do you groom doodles?” on WhatsApp, Instagram and your website, and books them in.</span></div>
-      <div class="ad"><b>Comment-to-DM</b><span>Someone comments “PRICE” on your post? They get your price list in their DMs automatically.</span></div>
-    </div></div>
-    <div style="display:grid;gap:10px"><h3>Fewer no-shows & empty slots</h3><div class="addons">
-      <div class="ad"><b>Reminders</b><span>Confirmation, plus a reminder the day before and 2 hours before, with a one-tap reschedule link.</span></div>
-      <div class="ad"><b>No-show follow-up</b><span>Missed appointment? A friendly text with a rebooking link goes out 15 minutes later.</span></div>
-      <div class="ad"><b>Cancellation waitlist</b><span>A slot opens up and your waitlist gets a text, so the first to reply takes it.</span></div>
-      <div class="ad"><b>Deposits</b><span>Optional small deposit when booking, so last-minute no-shows still pay.</span></div>
-    </div></div>
-    <div style="display:grid;gap:10px"><h3>Keep regulars coming back</h3><div class="addons">
-      <div class="ad"><b>“Due for a groom” recall</b><span>After 6–8 weeks: “Bella is due for her groom 🐶 book here”.</span></div>
-      <div class="ad"><b>Win back old clients</b><span>Clients who haven't been in for months get a friendly “we miss Bella” text.</span></div>
-      <div class="ad"><b>Dog birthday messages</b><span>A little birthday text (and optional treat or discount) on the dog's birthday.</span></div>
-    </div></div>
-    <div style="display:grid;gap:10px"><h3>More 5-star reviews</h3><div class="addons">
-      <div class="ad"><b>Review requests</b><span>After each groom, a text asks happy clients for a Google review. Unhappy ones come to you privately first.</span></div>
-      <div class="ad"><b>Review replies</b><span>Every Google and Facebook review gets a warm, personal reply automatically.</span></div>
-    </div></div>
-    <div style="display:grid;gap:10px"><h3>Less admin</h3><div class="addons">
-      <div class="ad"><b>Text-to-pay</b><span>Send a payment link by text after the groom, no card machine needed.</span></div>
-      <div class="ad"><b>New client forms</b><span>Vaccination details, behaviour and allergies collected before the first visit.</span></div>
-    </div></div>
-    <p class="mut">Pick only what you need. Every groomer is different, so tell me what annoys you most and I'll suggest the right mix.</p>
-  </div>
-</section>
-
-<section id="about">
-  <div class="about2">
-    <img src="me-hero.webp" alt="Povilas" loading="lazy">
-    <div class="t">
-      <span class="lab">About</span>
-      <h2>Hi, I'm Povilas</h2>
-      <p class="mut">I'm a student from Vilnius, Lithuania, and I build websites and booking systems for dog groomers. My first one was for my mum's colleague, a groomer, a few years ago. Since then I've built sites for salons in Vilnius and Ireland, and I've learned what groomers actually need: fewer calls while your hands are full, fewer no-shows, and clients who rebook on time.</p>
-      <p class="mut">You deal with me directly, no agency and no sales team. I make a free preview with your own photos and prices, you tell me what to change, and you only pay when you're happy. After that, small changes are free, forever.</p>
-      <p class="mut">Want to check I'm real? Message me on WhatsApp, or ask any of the salons above.</p>
-      <div class="facts"><div><b>Direct</b><br><span class="mut">One person, one WhatsApp</span></div><div><b>Fast</b><br><span class="mut">Preview in a couple of days</span></div><div><b>Fair</b><br><span class="mut">Pay only when you're happy</span></div></div>
-    </div>
-  </div>
-</section>
-
-<section id="contact" style="border-top:0">
-  <div class="contact">
-    <h2>Want to see what yours could look like?</h2>
-    <p>WhatsApp +370 658 14219 · Send me your salon name. I'll make a free preview, no strings attached.</p>
-    <div class="row">
-      <a class="btn" href="https://wa.me/37065814219?text=Hi%20Povilas!%20I%27d%20like%20a%20free%20preview%20for%20my%20salon" target="_blank" rel="noopener">WhatsApp me</a>
-      <a class="btn alt" href="https://www.instagram.com/povs_studio/" target="_blank" rel="noopener">Instagram @povs_studio</a>
-    </div>
-  </div>
-</section>
-
-<footer>© 2026 Pov's Studio · Websites for dog groomers · Vilnius, Lithuania</footer>
-</div>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Online booking for dog groomers | Pov's Studio</title><meta name="description" content="Your clients book online while you groom. Try it with your own salon name, see it before you pay, and pay once with no monthly fee."><link rel="canonical" href="https://povsstudio.com/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Pov's Studio"><meta property="og:title" content="Online booking for dog groomers | Pov's Studio"><meta property="og:description" content="Your clients book online while you groom. Try it with your own salon name, see it before you pay, and pay once with no monthly fee."><meta property="og:url" content="https://povsstudio.com/"><meta property="og:image" content="https://povsstudio.com/img/og-home.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1e46d2"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/gabarito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/site.css">
+<script src="/js/gsap.min.js" defer></script><script src="/js/ScrollTrigger.min.js" defer></script><script src="/js/site.js" defer></script></head><body>
+<header class="top"><nav class="wrap" aria-label="Main"><a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#dcf14a"/><path d="M4.5 5c5.500 5.500 5.500 16.500 0 22M27.500 5c-5.500 5.500-5.500 16.500 0 22" fill="none" stroke="#fff" stroke-width="2.600"/></svg>Pov's Studio</a><a class="hide-s" href="/#work">Salons</a><a class="hide-s" href="/#side">Your side</a><a class="hide-s" href="/#price">Price</a><a href="/#try">Try it</a><a href="https://wa.me/37065814219?text=Hi%20Povilas!%20I%27d%20like%20a%20free%20preview%20for%20my%20salon" target="_blank" rel="noopener">WhatsApp</a></nav>
+<div class="wrap hero"><div class="hero-t"><h1>Your clients book online. You keep grooming.</h1><p class="lead">I build booking pages and websites for dog groomers in Ireland, the UK and Lithuania. You see yours before you pay anything.</p><div class="btns"><a class="btn" href="#try">See it with your name</a><a class="btn line" href="#work">Look at real salons</a></div>
+<div class="sign"><img src="/me.webp" width="58" height="58" alt=""><span>I'm Povilas. I build every one myself,<br>and you talk to me, not a support desk.</span></div></div>
+<div class="hero-p"><div class="phone p2"><img src="/img/purpi-phone.webp" width="439" height="899" alt="Booking a groom at PURPI on a phone"></div><div class="phone p1"><img src="/img/fetching-phone-form.webp" width="444" height="912" alt="Choosing a service and dog size at Fetching Dog Grooming"></div></div></div></header>
+<main>
+<section class="day" id="day"><div class="day-run"><div class="day-pin"><div class="wrap day-grid"><div class="day-t"><h2>While you groom on Wednesday, Thursday fills up</h2><ol class="mom"><li data-at="9"><time>09:20</time><p><b>Bella is in the bath.</b> Sarah books Luna from her desk.</p></li><li data-at="11"><time>10:45</time><p><b>You're drying a doodle and can't hear a thing.</b> Mark books Max.</p></li><li data-at="12.5"><time>12:30</time><p><b>Lunch. A real one.</b> Aoife books Teddy.</p></li><li data-at="12.5"><time>14:10</time><p><b>You're scissoring around a wriggly Shih Tzu's eyes.</b> Aoife can't make it. She cancels with the link in her email and the slot opens up again.</p></li><li data-at="12.5"><time>14:25</time><p><b>Still scissoring.</b> John takes the free slot for Rocky.</p></li><li data-at="14.5"><time>16:00</time><p><b>Last nail trim of the day.</b> Lisa books Coco.</p></li><li data-at="15.5"><time>22:40</time><p><b>You're on the sofa.</b> Niamh books Milo. Thursday is full, and your phone never rang.</p></li></ol></div>
+<div class="diary"><h3>Thursday <span id="free">Full</span></h3><div class="hours"><i style="top:0.0%">9:00</i><i style="top:12.5%">10:00</i><i style="top:25.0%">11:00</i><i style="top:37.5%">12:00</i><i style="top:50.0%">13:00</i><i style="top:62.5%">14:00</i><i style="top:75.0%">15:00</i><i style="top:87.5%">16:00</i><i style="top:100.0%">17:00</i><div class="bk" data-in="0" data-len="2" style="top:0.0%;height:25.0%"><div><b>09:00 Luna</b>Cavapoo, full groom</div></div><div class="bk alt one" data-in="1" data-len="1" style="top:25.0%;height:12.5%"><div><b>11:00 Max</b>Labrador, bath and tidy</div></div><div class="bk gone" data-in="2" data-out=3 data-len="2" style="top:43.75%;height:25.0%"><div><b>12:30 Teddy</b>Cockapoo, full groom</div></div><div class="bk alt" data-in="4" data-len="2" style="top:43.75%;height:25.0%"><div><b>12:30 Rocky</b>Westie, full groom</div></div><div class="bk one" data-in="5" data-len="1" style="top:68.75%;height:12.5%"><div><b>14:30 Coco</b>Pug, bath and tidy</div></div><div class="bk alt" data-in="6" data-len="1.5" style="top:81.25%;height:18.75%"><div><b>15:30 Milo</b>Shih Tzu, full groom</div></div><div class="ball" aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#dcf14a"/><path d="M4.5 5c5.500 5.500 5.500 16.500 0 22M27.500 5c-5.500 5.500-5.500 16.500 0 22" fill="none" stroke="#fff" stroke-width="2.600"/></svg></div></div></div></div></div></div></section>
+<section id="work"><div class="wrap pad" style="padding-bottom:clamp(40px,6vw,72px)"><h2>Four salons, four different problems</h2><p class="lead mut" style="margin-top:20px">All four are live. Open them on your phone and poke around.</p></div><article class="salon" style="--b:#221136;--f:#fff;--a:#cdb4f5;--ab:#221136"><div class="wrap"><div class="salon-t"><h3>PURPI</h3><span class="where">Vilnius, Lithuania</span><p>A busy salon with more than one groomer, where a poodle takes far longer than a pug. Clients pick the breed, the groomer and the time, and each groomer has their own length for every breed.</p><blockquote>“Thank you, it was so nice how quickly and efficiently everything got done.”<cite>Greta, owner</cite></blockquote><div class="btns"><a class="btn" href="/work/purpi">What I built</a><a class="btn line" href="https://purpigrooming.com" target="_blank" rel="noopener">Open the site</a></div></div><div class="shots"><div class="screen"><img src="/img/purpi-booking.webp" width="1372" height="889" alt="PURPI website on a computer" loading=lazy></div><div class="phone "><img src="/img/purpi-phone.webp" width="439" height="899" alt="PURPI website on a phone" loading=lazy></div></div></div></article><article class="salon" style="--b:#26121f;--f:#fff;--a:#ff8fc4;--ab:#26121f"><div class="wrap"><div class="salon-t"><h3>Fetching Dog Grooming</h3><span class="where">Wexford, Ireland</span><p>Edie grooms on Saturdays only, so every slot counts. Clients choose the service, the dog's size and any spa extras, and only see the Saturdays that still have room.</p><blockquote>“Thank you for being so helpful and clear, this was the best investment for my business in years!”<cite>Edie, owner</cite></blockquote><div class="btns"><a class="btn" href="/work/fetching">What I built</a><a class="btn line" href="https://www.fetchingdoggrooming.com" target="_blank" rel="noopener">Open the site</a></div></div><div class="shots"><div class="screen"><img src="/img/fetching-booking.webp" width="1372" height="889" alt="Fetching Dog Grooming website on a computer" loading=lazy></div><div class="phone "><img src="/img/fetching-phone.webp" width="439" height="899" alt="Fetching Dog Grooming website on a phone" loading=lazy></div></div></div></article><article class="salon" style="--b:#fbe3b4;--f:#17213a;--a:#17213a;--ab:#fff"><div class="wrap"><div class="salon-t"><h3>Per Visą Uodegą</h3><span class="where">Vilnius, Lithuania</span><p>Eglė's grooming studio. Prices sorted by breed, twelve common questions already answered, and a booking button on every service.</p><div class="btns"><a class="btn" href="/work/per-visa-uodega">What I built</a><a class="btn line" href="https://pervisauodega.lt" target="_blank" rel="noopener">Open the site</a></div></div><div class="shots"><div class="screen"><img src="/img/pvu-home.webp" width="1372" height="889" alt="Per Visą Uodegą website on a computer" loading=lazy></div><div class="phone "><img src="/img/pvu-phone.webp" width="439" height="899" alt="Per Visą Uodegą website on a phone" loading=lazy></div></div></div></article><article class="salon" style="--b:#ffd9e8;--f:#3d0a22;--a:#c4005a;--ab:#fff"><div class="wrap"><div class="salon-t"><h3>Trys Taškiukai</h3><span class="where">Avižieniai, Lithuania</span><p>My first salon, made for a groomer who works with my mum. Dogs, cats and spa treatments, with her own photos doing most of the talking.</p><div class="btns"><a class="btn" href="/work/trys-taskiukai">What I built</a><a class="btn line" href="https://trystaskiukai.lt" target="_blank" rel="noopener">Open the site</a></div></div><div class="screen"><img src="/img/tt-gallery.webp" width="1168" height="600" alt="Trys Taškiukai website, photo gallery" loading=lazy></div></div></article></section>
+<section class="try pad" id="try"><div class="wrap try-g"><div class="try-t"><h2>Now try it with your name on it</h2><form id="try-f"><label class="fld">Salon name<input name="s" maxlength="60" placeholder="The Happy Hound" autocomplete="organization"></label><label class="fld">Town<input name="a" maxlength="40" placeholder="Kinsale" autocomplete="address-level2"></label><fieldset class="sw"><legend>Your colour</legend><label title="Plum"><input type="radio" name="c" value="5b3a5e" aria-label="Plum" checked><span style="--c:#5b3a5e"></span></label><label title="Pink"><input type="radio" name="c" value="c2185b" aria-label="Pink"><span style="--c:#c2185b"></span></label><label title="Teal"><input type="radio" name="c" value="0f766e" aria-label="Teal"><span style="--c:#0f766e"></span></label><label title="Blue"><input type="radio" name="c" value="1d4ed8" aria-label="Blue"><span style="--c:#1d4ed8"></span></label><label title="Amber"><input type="radio" name="c" value="b45309" aria-label="Amber"><span style="--c:#b45309"></span></label><label title="Charcoal"><input type="radio" name="c" value="1f2937" aria-label="Charcoal"><span style="--c:#1f2937"></span></label></fieldset><div class="btns"><a class="btn" id="try-wa" href="https://wa.me/37065814219?text=Hi%20Povilas!%20I%27d%20like%20a%20free%20preview%20for%20my%20salon" target="_blank" rel="noopener">Send this to Povilas</a><a class="btn line" id="try-full" href="/demo/groomer#book">Open full screen</a></div></form><small>This is a demo with example prices and hours, so nothing gets booked. Yours would have your own services, photos and working days.</small></div>
+<div class="phone"><iframe id="try-frame" data-src="/demo/groomer#book" title="Booking page demo with your salon name"></iframe></div></div></section>
+<section class="pad" id="side"><div class="wrap"><h2>And this is your side of it</h2><div class="side-g"><div class="tabs" role="tablist" aria-orientation="vertical" aria-label="What the groomer sees"><button role="tab" id="t0" aria-controls="side-panel" aria-selected="true" tabindex="0" data-img="/img/admin-day.webp" data-alt="Today at a glance, shown on a phone"><strong>Today at a glance</strong><span>Every dog in order, with the owner's number one tap away. Move or cancel a booking and the client gets an email.</span></button><button role="tab" id="t1" aria-controls="side-panel" aria-selected="false" tabindex="-1" data-img="/img/admin-add.webp" data-alt="Phone bookings go in too, shown on a phone"><strong>Phone bookings go in too</strong><span>Someone rings anyway? Add them yourself in a few taps. That time then disappears from the website, so nobody books over it.</span></button><button role="tab" id="t2" aria-controls="side-panel" aria-selected="false" tabindex="-1" data-img="/img/admin-days.webp" data-alt="You choose the days, shown on a phone"><strong>You choose the days</strong><span>Tap a day and type your hours. Any day you leave empty is closed. Taking two weeks off means doing nothing at all.</span></button><button role="tab" id="t3" aria-controls="side-panel" aria-selected="false" tabindex="-1" data-img="/img/admin-prices.webp" data-alt="Change prices yourself, shown on a phone"><strong>Change prices yourself</strong><span>New price, new service, longer groom. Change it on your phone and the website shows it straight away.</span></button><button role="tab" id="t4" aria-controls="side-panel" aria-selected="false" tabindex="-1" data-img="/img/admin-month.webp" data-alt="Every groomer in one calendar, shown on a phone"><strong>Every groomer in one calendar</strong><span>Each groomer has a colour and their own hours, so you can see the whole month without asking anyone.</span></button></div><div role="tabpanel" id="side-panel" aria-labelledby="t0"><div class="phone"><img id="side-img" src="/img/admin-day.webp" width="600" height="1231" alt="Today at a glance, shown on a phone" loading="lazy"></div><p class="cap" style="text-align:center;margin-top:16px">Example salon with made-up clients</p></div></div></div></section>
+<section class="pad" style="padding-top:0"><div class="wrap"><h2>How it goes</h2><ol class="steps"><li><h3>You send me your prices</h3><p class="mut">A photo of your price list is enough.</p></li><li><h3>I make your preview</h3><p class="mut">It takes a couple of days and costs nothing.</p></li><li><h3>You pick it apart</h3><p class="mut">Colours, wording, times. Tell me on WhatsApp and I change it.</p></li><li><h3>You pay and it goes live</h3><p class="mut">If you don't like it, you don't pay.</p></li></ol></div></section>
+<section class="price pad" id="price"><div class="wrap"><h2>Pay once. No monthly fee.</h2><div class="plans"><div class="plan"><h3>Online booking</h3><span class="n">€300 <small>one time</small></span><ul><li>Booking page with your name, colours and prices</li><li>Your own calendar on your phone</li><li>Several groomers, each with their own hours</li><li>Emails to clients: booked, moved, cancelled and a reminder the day before</li><li>Link it from Facebook, Instagram, Google or your website</li><li>Small changes free, no time limit</li></ul></div>
+<div class="plan"><h3>Website with booking</h3><span class="n">€650 <small>and up, one time</small></span><ul><li>Everything in online booking</li><li>A full website with your photos and price list</li><li>Reviews, common questions, map and opening hours</li><li>Set up so Google can find you</li><li>More than one language if you need it</li></ul></div></div>
+<div class="extra"><div><h3>Things I can add</h3><p>Card deposits when someone books, text message reminders, questions for new dogs, or a “your dog is ready” text. Tell me what annoys you most and I'll give you a price before I start.</p></div><div><h3>What it doesn't include</h3><p>Your own web address costs around €15 a year. Card payments and text messages have small fees that go to the card or text company. I don't take a cut of anything.</p></div></div></div></section>
+<section class="pad" id="about"><div class="wrap about"><img src="/me-hero.webp" width="512" height="640" alt="Povilas" loading="lazy"><div><h2>Hi, I'm Povilas</h2><p>I'm a student from Vilnius. My first salon website was for a groomer who works with my mum, and I've made more for groomers since.</p><p>What I learned from them: nobody wants more software. They want the phone to stop ringing while there's a wet dog on the table.</p><p>It's just me, so when you write, I'm the one who answers. If you'd like to check I'm real, ask any of the salons above.</p><a class="btn dark" href="https://wa.me/37065814219?text=Hi%20Povilas!%20I%27d%20like%20a%20free%20preview%20for%20my%20salon" target="_blank" rel="noopener">Message me on WhatsApp</a></div></div></section>
+<section class="faq pad"><div class="wrap"><h2>Things groomers ask me</h2><div><details><summary>My dogs all take different lengths of time. Does that work?</summary><p>Yes, that's the main thing I built it around. You set how long each service takes for each size or breed, and clients only see times where the whole groom fits. If you know a dog needs longer, you can change that one booking.</p></details><details><summary>I like talking to new clients first.</summary><p>Keep doing it. New dogs can still ring you, and you add them yourself. You can also send the booking link only to your regulars.</p></details><details><summary>Do I need a website already?</summary><p>No. The booking page works on its own, and you can link it from Facebook, Instagram, Google or a WhatsApp message. If you do have a website, I add the booking to it.</p></details><details><summary>Do my clients have to download an app?</summary><p>No. It opens like any web page. They pick a time and get an email with the details and a link to cancel.</p></details><details><summary>Is there really no monthly fee?</summary><p>Really. You pay me once. The only yearly cost is your own web address if you want one, around €15. If you add text message reminders, the text company charges you a few cents per message, not me.</p></details><details><summary>What if I need something changed later?</summary><p>Message me on WhatsApp. Small changes are free and there's no time limit on that.</p></details></div></div></section>
+<section class="end pad" id="contact"><div class="wrap"><h2>Send me your salon's name. I'll make you a preview.</h2><p class="lead">It's free, and if it's not for you, just say so.</p><a class="btn" href="https://wa.me/37065814219?text=Hi%20Povilas!%20I%27d%20like%20a%20free%20preview%20for%20my%20salon" target="_blank" rel="noopener">Message Povilas on WhatsApp</a></div></section>
+</main><footer><div class="wrap"><span>© 2026 Pov's Studio, Vilnius, Lithuania</span><a href="https://www.instagram.com/povs_studio/" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/37065814219" target="_blank" rel="noopener">WhatsApp +370 658 14219</a></div></footer>
 </body></html>
