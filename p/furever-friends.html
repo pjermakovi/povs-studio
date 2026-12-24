@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Furever Friends: website preview</title><meta name="robots" content="noindex,nofollow"><meta property="og:title" content="Furever Friends: a preview of your own site"><meta property="og:description" content="Have a click around. Services and times are examples."><meta property="og:image" content="https://www.povsstudio.com/p/img/furever-friends-og.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Figtree;src:url(/fonts/figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900}
+@font-face{font-family:Figtree;src:url(/fonts/figtree-latin-ext-wght-normal.woff2) format("woff2");font-weight:300 900;unicode-range:U+0100-02BA}
+@font-face{font-family:HD;src:url(/fonts/grandstander-latin-800-normal.woff2) format("woff2");font-weight:800}
+:root{--bg:#fff;--ink:#351329;--pn:#bfe6f6;--on:#a01a68;--cta:#b8237a;--cton:#fff;--acc:#b8237a;--acon:#fff;--soft:#e6f5fb;--mut:#64495b;--hs:4.3rem;--lh:.9;--card:#fff;--cink:#351329;--smut:#64495b;--cta2:#b8237a;--cton2:#fff;--ft:#351329;--ftc:#fff;--r:24px;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}img{display:block;width:100%;height:100%;object-fit:cover}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}[hidden]{display:none!important}
+h1,h2,.mk,.big{font-family:HD,Figtree,sans-serif;font-weight:800;text-wrap:balance}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.pv{background:var(--ft);color:var(--ftc);font-size:.8rem;line-height:1.3;text-align:center;padding:7px 14px}
+.top{position:sticky;top:0;z-index:6;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 18px}
+.mk{font-size:1.22rem;line-height:1.05;text-decoration:none;color:var(--ink)}.mk img{height:46px;width:auto}
+.bt{display:inline-block;border:0;background:var(--cta);color:var(--cton);border-radius:99px;padding:12px 20px;font-weight:700;text-decoration:none;line-height:1.1;white-space:nowrap}
+.top .bt{background:var(--acc);color:var(--acon);font-size:.95rem}
+/* poster hero */
+.poster{background:var(--pn);color:var(--on);position:relative;display:flex;flex-direction:column;min-height:calc(100svh - 91px)}
+.poster .ph{flex:1 0 min(44svh,380px);position:relative;min-height:0}.poster .ph img{position:absolute;inset:0}
+.poster .in{position:relative;padding:20px 20px 30px}
+.poster h1{font-size:var(--hs);line-height:var(--lh);letter-spacing:-.015em;overflow-wrap:normal}.poster h1 img{width:min(330px,88%);height:auto}
+.hero p{font-size:1.16rem;line-height:1.35;margin-top:14px;max-width:28ch;font-weight:500}
+.hero .go{display:flex;align-items:center;gap:16px;margin-top:20px}.hero .bt{font-size:1.08rem;padding:16px 26px}
+.rt{font-weight:600;line-height:1.2;font-size:.98rem}.rt b{font-size:1.25rem}
+.edge{position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:30px;pointer-events:none}
+.e-fluff{background:radial-gradient(circle 27px at 30px 100%,var(--pn) 97%,transparent) 0 0/96px 30px repeat-x,radial-gradient(circle 20px at 72px 100%,var(--pn) 97%,transparent) 0 0/96px 30px repeat-x,linear-gradient(var(--pn),var(--pn)) 0 100%/100% 9px no-repeat}
+.e-bubble{height:44px;background:radial-gradient(circle 40px at 44px 118%,var(--pn) 97%,transparent) 0 0/130px 44px repeat-x,radial-gradient(circle 26px at 104px 110%,var(--pn) 97%,transparent) 0 0/130px 44px repeat-x,radial-gradient(circle 8px at 80px 30px,var(--pn) 90%,transparent) 0 0/130px 44px repeat-x,radial-gradient(circle 4px at 122px 12px,var(--pn) 88%,transparent) 0 0/130px 44px repeat-x,linear-gradient(var(--pn),var(--pn)) 0 100%/100% 10px no-repeat}
+.e-bandana{height:20px;background:conic-gradient(from 135deg at 50% 0,var(--pn) 90deg,transparent 0) 50% 0/39px 20px repeat-x}
+.e-drip{height:22px;background:var(--pn);border-radius:0 22px 0 0;right:38%}
+.e-swoosh{height:34px;background:var(--pn);clip-path:ellipse(75% 100% at 40% 100%)}
+.e-tartan{height:48px;bottom:100%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Crect width='48' height='48' fill='%23b8202b'/%3E%3Cg fill='%230d2f28' fill-opacity='.62'%3E%3Cpath d='M10 0h14v48H10zM0 10h48v14H0z'/%3E%3C/g%3E%3Cg fill='%23f2cf58'%3E%3Cpath d='M38 0h2v48h-2zM0 38h48v2H0z'/%3E%3C/g%3E%3Cg fill='%23fff' fill-opacity='.75'%3E%3Cpath d='M16.500 0h1v48h-1zM0 16.500h48v1H0z'/%3E%3C/g%3E%3C/svg%3E") 0 0/48px 48px}
+/* shopfront hero */
+.shop{background:var(--pn);color:var(--on);padding:0 0 28px}
+.shop .cor{height:12px;background:var(--line);box-shadow:0 5px 0 var(--pn),0 7px 0 var(--line)}
+.shop .sign{background:var(--sign);color:var(--signon);margin:18px 14px 0;padding:15px 12px 16px;text-align:center;border:2px solid var(--line);outline:2px solid var(--sign);outline-offset:-7px;position:relative}
+.shop h1{font-size:var(--hs);line-height:var(--lh);text-transform:var(--tt,none);letter-spacing:.01em}.shop h1 small{display:flex;align-items:center;gap:12px;justify-content:center;font-size:1.02rem;letter-spacing:.06em;margin-top:9px}.shop h1 small:before,.shop h1 small:after{content:"";height:1.5px;width:44px;background:currentColor}
+.shop{display:flex;flex-direction:column;min-height:calc(100svh - 91px)}.shop .win{margin:14px 14px 0;padding:9px;background:var(--line);flex:1 0 min(42svh,360px);display:flex}.shop .win div{flex:1;border:7px solid var(--pn);position:relative}.shop .win img{position:absolute;inset:0}
+.shop .in{padding:0 20px}
+section.s{padding:52px 20px 0}h2{font-size:2.15rem;line-height:1.02;letter-spacing:-.01em;margin-bottom:20px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gal div{border-radius:var(--r);overflow:hidden;aspect-ratio:4/5}.gal div:first-child{grid-column:1/-1;aspect-ratio:5/4}.gal div:last-child:nth-child(even){grid-column:1/-1;aspect-ratio:5/4}
+.rev{margin-top:46px;padding:0 20px}.rev .q{font-family:HD,Figtree,sans-serif;font-weight:800;font-size:1.72rem;line-height:1.16;text-wrap:pretty}.rev .by{margin-top:16px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;color:var(--mut);font-weight:500}.rev .by b{color:var(--ink);font-size:1.05rem}
+.stars{color:var(--acc);letter-spacing:2px}
+.book{margin-top:52px;background:var(--soft);padding:38px 20px 34px}
+.lb{font-weight:700;margin:22px 0 10px}.lb:first-of-type{margin-top:0}
+.ch{display:flex;flex-wrap:wrap;gap:8px}.ch button,.dy button{border:0;background:var(--card);color:var(--cink);border-radius:min(var(--r),18px);padding:13px 17px;font-weight:600;line-height:1.15;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--cink) 16%,transparent)}
+.dy{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.dy button{padding:10px 4px;text-align:center;font-weight:500;font-size:.92rem}.dy b{display:block;font-size:1.6rem;line-height:1.1}
+.ch .on,.dy .on{background:var(--acc);color:var(--acon);box-shadow:none}.ch :disabled{opacity:.42;text-decoration:line-through}
+.sub{width:100%;margin-top:24px;border:0;border-radius:99px;background:var(--cta2);color:var(--cton2);padding:19px 16px;font-weight:700;font-size:1.1rem;line-height:1.15}.sub:disabled{opacity:.45}
+.nt{color:var(--smut);font-size:.93rem;margin-top:12px;text-align:center}
+.done{background:var(--card);color:var(--cink);border-radius:var(--r);padding:30px 24px;min-height:300px;display:grid;align-content:center;gap:12px}.done .big{font-size:2.3rem;line-height:1.02}.done svg{width:74px;height:74px}
+.vis{padding:52px 20px 44px}.vis dl{border-top:2px solid var(--ink)}.vis dl div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}.vis dd{font-weight:700;text-align:right}.vis p{margin-top:20px;font-size:1.08rem;font-weight:500}.vis p b{display:block;font-size:1.5rem;font-family:HD,Figtree;font-weight:800;margin-top:4px}
+footer{background:var(--ft);color:var(--ftc);padding:24px 20px calc(26px + env(safe-area-inset-bottom,0px));font-size:.95rem}footer a{color:inherit;font-weight:700}
+.push{position:fixed;z-index:20;left:10px;right:10px;top:10px;background:#fffffff2;color:#111;border-radius:24px;padding:14px 16px;display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:center;box-shadow:0 14px 44px #0000004d,0 0 0 1px #0000000f;transform:translateY(-190%)}.push .ic{width:46px;height:46px;border-radius:12px;background:var(--acc);display:grid;place-items:center}.push .ic svg{width:28px}.push b{display:block;line-height:1.25}.push span{line-height:1.3;color:#333}.push em{position:absolute;right:16px;top:13px;font-style:normal;font-size:.82rem;color:#666}
+.push.show{transform:none;transition:transform .5s cubic-bezier(.2,.9,.3,1.1)}
+#fg{position:fixed;z-index:30;left:0;top:0;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:#1118;border:3px solid #fff;box-shadow:0 2px 12px #0006;opacity:0;pointer-events:none}
+@media(min-width:900px){.top{padding:14px max(24px,calc(50% - 540px))}.poster{display:grid;grid-template-columns:1fr 1fr;min-height:640px}.poster .in{align-self:center;padding:50px}.edge{display:none}.shop .in,.shop .sign,.shop .win{max-width:760px;margin-inline:auto}.shop .win{width:100%;flex:0 0 520px}section.s,.rev,.vis{max-width:1120px;margin-inline:auto}.gal{grid-template-columns:repeat(4,1fr)}.gal div,.gal div:first-child,.gal div:last-child:nth-child(even){grid-column:auto;aspect-ratio:4/5}.rev{padding-top:20px}.rev .q{font-size:2.6rem;max-width:22ch}.book>div{max-width:560px;margin-inline:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="pv">Preview. Services and times are examples.</div>
+<header class="top"><a class="mk" href="#">Furever Friends</a><button class="bt" type="button" data-go>Book a visit</button></header>
+<div class="hero poster"><div class="ph"><img src="/p/img/furever-friends-furever0.webp" alt="" style="object-position:46% 60%"></div><div class="in"><div class="edge e-fluff"></div><h1>Furever<br>Friends</h1><p>Professional dog grooming with Úna in Carrigatoher</p><div class="go"><button class="bt" type="button" data-go id="hb">Book a visit</button><div class="rt"><b>4.7</b> ★<br>13 Google reviews</div></div></div></div>
+<section class="s" id="work"><h2>Good dogs, done</h2><div class="gal"><div><img src="/p/img/furever-friends-furever1.webp" alt="" style="object-position:50% 50%"></div><div><img src="/p/img/furever-friends-furever2.webp" alt="" style="object-position:50% 50%"></div></div></section>
+<div class="rev" id="rev"><p class="q">“Úna has a true gift with dogs. Every one is treated like one of her own.”</p><div class="by"><span><b>Carol</b>, Google review</span><span style="white-space:nowrap"><span class="stars">★★★★★</span> <b>4.7</b></span></div></div>
+<div class="book" id="book"><div id="form"><h2>Book a visit</h2>
+<p class="lb">What does your dog need?</p><div class="ch" id="sv"><button type="button">Full groom</button><button type="button">Bath and blow dry</button><button type="button">Nail trim</button></div>
+<p class="lb">Which day in January?</p><div class="dy" id="dy"><button type="button" data-d="Tuesday 5">Tue<b>5</b></button><button type="button" data-d="Wednesday 6">Wed<b>6</b></button><button type="button" data-d="Thursday 7">Thu<b>7</b></button><button type="button" data-d="Friday 8">Fri<b>8</b></button></div>
+<p class="lb">What time?</p><div class="ch" id="tm"><button type="button">9:30</button><button type="button" disabled>11:00</button><button type="button">13:00</button><button type="button">14:30</button></div>
+<button class="sub" id="sub" type="button" disabled>Pick a time</button><p class="nt">You’d get a reminder email the day before.</p></div>
+<div id="ok" class="done" hidden><svg viewBox="0 0 74 74" aria-hidden="true"><circle cx="37" cy="37" r="37" fill="var(--acc)"/><path id="tick" d="M21 38l11 11 21-23" fill="none" stroke="var(--acon)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"/></svg><p class="big">See you soon!</p><p id="okt"></p></div></div>
+<section class="vis" id="vis"><h2>Find us</h2><p>Pallas More, Carrigatoher, Co. Tipperary, E45&nbsp;E791<b>086 337 2779</b></p></section>
+<footer>This is a preview, nothing here is live yet.<br>Made by Povilas, <a href="https://www.povsstudio.com">povsstudio.com</a></footer>
+<div class="push" id="push" role="status"><div class="ic"><svg viewBox="0 0 28 28" fill="var(--acon)" aria-hidden="true"><ellipse cx="6" cy="12" rx="2.7" ry="3.6"/><ellipse cx="11" cy="7" rx="2.8" ry="3.8"/><ellipse cx="17" cy="7" rx="2.8" ry="3.8"/><ellipse cx="22" cy="12" rx="2.7" ry="3.6"/><path d="M14 13c4 0 7.500 4.500 7.500 7.800 0 2.400-1.800 3.400-3.700 3.200-1.500-.2-2.500-.6-3.800-.6s-2.300.4-3.800.6c-1.900.2-3.700-.8-3.700-3.200C6.500 17.500 10 13 14 13z"/></svg></div><div><b>New booking</b><span id="pt"></span></div><em>on your phone</em></div>
+<div id="fg"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];let st={};
+const upd=()=>{const b=$('#sub');b.disabled=!(st.s&&st.d&&st.t);b.textContent=st.d&&st.t?'Book '+st.d+' at '+st.t:'Pick a time'};
+const pick=(b,k,v)=>{b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));st[k]=v;upd()};
+$$('#sv button').forEach(b=>b.onclick=()=>pick(b,'s',b.textContent));$$('#dy button').forEach(b=>b.onclick=()=>pick(b,'d',b.dataset.d));$$('#tm button').forEach(b=>b.onclick=()=>pick(b,'t',b.textContent));
+const txt=()=>{$('#okt').innerHTML='<b>'+st.s+'</b><br>'+st.d+' January at '+st.t+'.<br>A reminder goes out the day before.';$('#pt').textContent='Bella, '+st.s.toLowerCase()+'. '+st.d.slice(0,3)+st.d.slice(st.d.indexOf(' '))+' Jan, '+st.t};
+const fin=()=>{txt();$('#form').hidden=true;$('#ok').hidden=false};
+$('#sub').onclick=()=>{fin();$('#ok').scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>$('#push').classList.add('show'),700);setTimeout(()=>$('#push').classList.remove('show'),6500)};
+$$('[data-go]').forEach(b=>b.onclick=()=>$('#book').scrollIntoView({behavior:'smooth'}));
+</script></body></html>
