@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Detail Lab: website preview</title><meta name="robots" content="noindex,nofollow"><meta property="og:title" content="Detail Lab: a preview of your own site"><meta property="og:description" content="Have a click around. Services and times are examples."><meta property="og:image" content="https://www.povsstudio.com/p/img/detail-lab-og.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:T;src:url(/fonts/figtree-latin-wght-normal.woff2) format("woff2");font-weight:200 1000}
+@font-face{font-family:T;src:url(/fonts/figtree-latin-ext-wght-normal.woff2) format("woff2");font-weight:200 1000;unicode-range:U+0100-02BA}
+:root{--gr:#110c1a;--gi:#fff;--gm:#bcbbbf;--ac:#a673f5;--ai:#fff;--st:#a673f5;--ac2:#8d62cf;--pg:#f5f6f8;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--pg);color:#17191d;font:16px/1.5 T,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,p,dl,dd{margin:0}img{display:block;width:100%;height:100%;object-fit:cover}button,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.pv{background:#eceef1;color:#5a616b;font-size:.75rem;line-height:1.3;text-align:center;padding:5px 14px}
+.top{position:sticky;top:0;z-index:6;background:#ffffff;color:#17191d;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:8px 16px;min-height:62px;border-bottom:1px solid #1018281a}
+.mk{display:flex;align-items:center;gap:11px;font-weight:700;font-size:1.12rem;line-height:1.15;color:inherit;text-decoration:none;text-wrap:balance}
+.call{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1.5px solid #d5d9df;color:inherit}.call svg{width:18px;height:18px;fill:currentColor}
+.hero{background:var(--gr);color:var(--gi);display:flex;flex-direction:column;min-height:calc(100svh - 87px);padding-bottom:18px}
+.ph{flex:1 0 clamp(165px,25svh,210px);position:relative;overflow:hidden}.ph img{position:absolute;inset:0}
+.nm{padding:18px 20px 0}h1{font-size:1.85rem;line-height:1.1;font-weight:750;letter-spacing:-.022em;text-wrap:balance}
+.nm p{margin-top:5px;color:var(--gm);line-height:1.4;font-size:1rem;text-wrap:pretty}.nm .rt{margin-top:5px;font-size:.92rem}.nm .rt b{color:var(--gi);font-weight:700}
+.card{background:#fff;color:#17191d;border-radius:20px;margin:16px 14px 0;padding:18px 16px 16px;box-shadow:0 10px 30px #0000002e}
+.card h2{font-size:1.12rem;font-weight:700;letter-spacing:-.01em;margin-bottom:12px}
+.two{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:8px}
+.sel{position:relative}.sel select{appearance:none;-webkit-appearance:none;width:100%;height:48px;border:1.5px solid #dfe2e7;border-radius:12px;background:#fff;padding:0 26px 0 12px;font-weight:500;text-overflow:ellipsis}.sel:after{content:"";position:absolute;right:13px;top:19px;width:7px;height:7px;border:solid #6b727c;border-width:0 1.8px 1.8px 0;transform:rotate(45deg);pointer-events:none}
+.dy{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:12px}.dy button{border:1.5px solid #dfe2e7;background:#fff;border-radius:12px;padding:8px 0 7px;font-size:.78rem;line-height:1.2;color:#5a616b}.dy b{display:block;font-size:1.22rem;font-weight:600;color:#17191d;line-height:1.25}.dy :disabled{border-color:transparent;opacity:.38;cursor:default}
+.tm{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.tm button{border:1.5px solid #dfe2e7;background:#fff;border-radius:12px;height:42px;font-weight:500;padding:0}.tm :disabled{border-color:transparent;opacity:.38;text-decoration:line-through;cursor:default}
+.dy .on,.tm .on{background:var(--ac);border-color:var(--ac);color:var(--ai)}.dy .on b{color:inherit}
+.sub{width:100%;height:52px;margin-top:12px;border:0;border-radius:14px;background:var(--ac);color:var(--ai);font-weight:700;font-size:1.03rem}.sub:disabled{background:#eceef1;color:#7a818b;cursor:default}
+.nt{color:#6b727c;font-size:.84rem;margin-top:9px;text-align:center;line-height:1.3}
+.done{display:grid;align-content:center;justify-items:center;text-align:center;gap:6px;min-height:var(--fh,300px)}.done svg{width:62px;height:62px;margin-bottom:8px}.done .big{font-size:1.5rem;font-weight:700;letter-spacing:-.015em;line-height:1.2}.done p{line-height:1.5}.done .q{color:#5a616b}
+.s{padding:40px 14px 0}.s>h2{font-size:1.45rem;line-height:1.2;font-weight:750;letter-spacing:-.018em;margin:0 6px 14px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gal div{border-radius:16px;overflow:hidden;aspect-ratio:1/1}.gal div:first-child,.gal div:last-child:nth-child(even){grid-column:1/-1;aspect-ratio:5/4}
+.w{background:#fff;border-radius:20px;padding:22px 20px;box-shadow:0 1px 2px #1018280a,0 0 0 1px #1018280d}
+.stars{color:var(--st);letter-spacing:1.5px;font-size:1.02rem}.q1{font-size:1.16rem;line-height:1.45;margin-top:10px;font-weight:500;text-wrap:pretty}.by{margin-top:10px;color:#5a616b;font-size:.95rem}
+dl div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid #eceef1}dl div:first-child{padding-top:0}dt{color:#5a616b}dd{font-weight:600;text-align:right}
+.ad{padding:14px 0 16px;line-height:1.45}.nohr .ad{padding-top:0}.cl{display:block;text-align:center;border:1.5px solid var(--ac2);color:var(--ac2);border-radius:14px;padding:13px;font-weight:700;text-decoration:none}
+footer{color:#6b727c;font-size:.86rem;line-height:1.5;text-align:center;padding:26px 20px calc(28px + env(safe-area-inset-bottom,0px))}footer a{color:inherit}
+.push{position:fixed;z-index:20;left:9px;right:9px;top:9px;background:#fff;color:#111;border-radius:22px;padding:13px 15px;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;box-shadow:0 14px 44px #0000004d,0 0 0 1px #0000000f;transform:translateY(-190%)}.push .ic{width:44px;height:44px;border-radius:11px;background:var(--ac);display:grid;place-items:center}.push .ic svg{width:31px;fill:var(--ai)}.push b{display:block;line-height:1.25;font-weight:700}.push span{line-height:1.3;color:#333}.push em{position:absolute;right:15px;top:13px;font-style:normal;font-size:.78rem;color:#6b727c}
+.push.show{transform:none;transition:transform .5s cubic-bezier(.2,.9,.3,1.1)}
+#fg{position:fixed;z-index:30;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#1117;border:3px solid #fff;box-shadow:0 2px 12px #0006;opacity:0;pointer-events:none}
+@media(min-width:900px){.top{padding-inline:max(24px,calc(50% - 540px))}.hero{display:grid;grid-template-columns:1fr 460px;grid-template-rows:auto 1fr;gap:0 48px;min-height:0;padding:44px max(24px,calc(50% - 540px)) 52px}.ph{grid-row:1/3;border-radius:20px;min-height:560px}.nm{padding:6px 0 0}.card{margin:22px 0 0;align-self:start}.s{max-width:1128px;margin-inline:auto;padding:64px 24px 0}.gal{grid-template-columns:repeat(4,1fr)}.gal div,.gal div:first-child,.gal div:last-child:nth-child(even){grid-column:auto;aspect-ratio:4/5}.w{max-width:640px}h1{font-size:2.5rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+</style></head><body>
+<div class="pv">Preview. Services and times are examples.</div>
+<header class="top"><a class="mk" href="#">Detail Lab</a><a class="call" href="tel:+447359580882" aria-label="Call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.600 10.800c1.400 2.800 3.800 5.100 6.600 6.600l2.200-2.200c.3-.3.7-.4 1-.2 1.100.4 2.300.6 3.600.6.600 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.600 21 3 13.400 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.300.2 2.500.6 3.600.1.3 0 .7-.2 1z"/></svg></a></header>
+<div class="hero"><div class="ph"><img src="/p/img/detail-lab-0.webp" alt="" style="object-position:40% 40%"></div>
+<div class="nm"><h1>Detail Lab</h1><p>Detailing with Charlie at Urray Farm, Muir of Ord</p><p class="rt"><b>★ 5.0</b> from 72 Google reviews</p></div>
+<div class="card" id="book"><div id="form"><h2>Book your car in</h2>
+<div class="two"><div class="sel"><select id="sv" aria-label="Service"><option>Maintenance wash</option><option>Paint correction</option><option>Ceramic coating</option></select></div><div class="sel"><select id="sz" aria-label="Vehicle"><option>Hatchback</option><option selected>Saloon</option><option>SUV</option><option>Van</option></select></div></div>
+<div class="dy" id="dy"><button type="button" data-d="Monday 11">Mon<b>11</b></button><button type="button" data-d="Tuesday 12">Tue<b>12</b></button><button type="button" data-d="Wednesday 13">Wed<b>13</b></button><button type="button" data-d="Thursday 14">Thu<b>14</b></button><button type="button" data-d="Friday 15">Fri<b>15</b></button><button type="button" data-d="Saturday 16">Sat<b>16</b></button></div><div class="tm" id="tm"><button type="button">9:00</button><button type="button" disabled>11:00</button><button type="button">13:30</button><button type="button">15:30</button></div>
+<button class="sub" id="sub" type="button" disabled>Pick a day and time</button><p class="nt">You’d get a reminder email the day before.</p></div>
+<div id="ok" class="done" hidden><svg viewBox="0 0 74 74" aria-hidden="true"><circle cx="37" cy="37" r="37" fill="var(--ac)"/><path id="tick" d="M21 38l11 11 21-23" fill="none" stroke="var(--ai)" stroke-width="6.500" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"/></svg><p class="big">You’re booked in</p><p id="okt"></p><p class="q">A reminder goes out the day before.</p></div></div></div>
+<section class="s" id="work"><h2>Our work</h2><div class="gal"><div><img src="/p/img/detail-lab-1.webp" alt="" loading="eager" style="object-position:50% 50%"></div><div><img src="/p/img/detail-lab-2.webp" alt="" loading="eager" style="object-position:50% 50%"></div><div><img src="/p/img/detail-lab-3.webp" alt="" loading="eager" style="object-position:50% 50%"></div><div><img src="/p/img/detail-lab-4.webp" alt="" loading="eager" style="object-position:50% 50%"></div></div></section>
+<section class="s" id="rev"><h2>What people say</h2><div class="w"><span class="stars">★★★★★</span><p class="q1">“He works to an incredibly high standard”</p><p class="by">Rhona, Google review</p></div></section>
+<section class="s" id="vis"><h2>Find us</h2><div class="w"><dl><div><dt>Every day</dt><dd>9 to 5</dd></div></dl><p class="ad">Urray Farm, Muir of Ord IV6 7UL</p><a class="cl" href="tel:+447359580882">Call 07359 580882</a></div></section>
+<footer>This is a preview, nothing here is live yet.<br>Made by Povilas, <a href="https://www.povsstudio.com">povsstudio.com</a></footer>
+<div class="push" id="push" role="status"><div class="ic"><svg viewBox="0 0 100 44" aria-hidden="true"><path d="M7 32c-3 0-4-2-4-4v-4c0-3 2-5 5-6l15-3 11-7c3-2 6-2 9-2h13c4 0 7 1 10 3l9 6 14 3c5 1 8 4 8 8v3c0 2-1 3-3 3h-6a9 9 0 0 0-18 0H34a9 9 0 0 0-18 0zM30 15h18V9h-7c-2 0-3 0-5 1zm22 0h18l-7-5c-1-1-3-1-5-1h-6z"/><circle cx="25" cy="33" r="6.500"/><circle cx="79" cy="33" r="6.500"/></svg></div><div><b>New booking</b><span id="pt"></span></div><em>on your phone</em></div>
+<div id="fg"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];let st={};
+const upd=()=>{const b=$('#sub');b.disabled=!(st.d&&st.t);b.textContent=st.d&&st.t?'Book '+st.d+' at '+st.t:st.d?'Pick a time':'Pick a day and time'};
+const pick=(b,k,v)=>{b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));st[k]=v;upd()};
+$$('#dy button').forEach(b=>b.onclick=()=>pick(b,'d',b.dataset.d));$$('#tm button').forEach(b=>b.onclick=()=>pick(b,'t',b.textContent));
+const what=()=>{const z=$('#sz').value;return $('#sv').value+', '+(z==='SUV'?z:z.toLowerCase())};
+const txt=()=>{$('#okt').innerHTML='<b>'+what()+'</b><br>'+st.d+' January at '+st.t;$('#pt').innerHTML=what()+'<br>'+st.d.slice(0,3)+st.d.slice(st.d.indexOf(' '))+' Jan, '+st.t};
+const fin=()=>{txt();const c=$('.card'),h=c.offsetHeight-34;c.style.setProperty('--fh',h+'px');$('#form').hidden=true;$('#ok').hidden=false};
+$('#sub').onclick=()=>{fin();setTimeout(()=>$('#push').classList.add('show'),700);setTimeout(()=>$('#push').classList.remove('show'),6500)};
+</script></body></html>
